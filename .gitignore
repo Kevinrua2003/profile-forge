@@ -8,6 +8,7 @@ node_modules
 /.svelte-kit
 /build
 /dist
+/docs
 
 # OS
 .DS_Store
@@ -28,3 +29,4 @@ vite.config.ts.timestamp-*
 .atl
 .codegraph
 .superpowers
+.interface-design
