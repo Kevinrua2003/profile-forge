@@ -34,6 +34,7 @@
 
 <div
 	class="relative inline-flex items-center justify-center"
+	role="presentation"
 	onmouseenter={() => (visible = true)}
 	onmouseleave={() => (visible = false)}
 >
@@ -47,6 +48,6 @@
 		{label}
 		<div
 			class={`absolute h-2 w-2 rotate-45 bg-navy border-line ${arrowClasses[position]}`}
-		/>
+		></div>
 	</div>
 </div>

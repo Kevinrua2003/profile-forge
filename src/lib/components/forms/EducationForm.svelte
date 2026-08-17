@@ -71,9 +71,10 @@
 
 			<div class="space-y-4 mt-4">
 				<div>
-					<label class="form-label">{t('eduInstitution')}</label>
+					<label class="form-label" for="{edu.id}-institution">{t('eduInstitution')}</label>
 					<input
 						type="text"
+						id="{edu.id}-institution"
 						class="form-input w-full"
 						placeholder="University of the Philippines"
 						value={edu.institution}
@@ -83,9 +84,10 @@
 
 				<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 					<div>
-						<label class="form-label">{t('eduDegree')}</label>
+						<label class="form-label" for="{edu.id}-degree">{t('eduDegree')}</label>
 						<input
 							type="text"
+							id="{edu.id}-degree"
 							class="form-input w-full"
 							placeholder="Bachelor of Science"
 							value={edu.degree}
@@ -93,9 +95,10 @@
 						/>
 					</div>
 					<div>
-						<label class="form-label">{t('eduField')}</label>
+						<label class="form-label" for="{edu.id}-field">{t('eduField')}</label>
 						<input
 							type="text"
+							id="{edu.id}-field"
 							class="form-input w-full"
 							placeholder="Computer Science"
 							value={edu.field}
@@ -105,9 +108,10 @@
 				</div>
 
 				<div>
-					<label class="form-label">{t('eduLocation')}</label>
+					<label class="form-label" for="{edu.id}-location">{t('eduLocation')}</label>
 					<input
 						type="text"
+						id="{edu.id}-location"
 						class="form-input w-full"
 						placeholder="Metro Manila, Philippines"
 						value={edu.location}
@@ -117,18 +121,20 @@
 
 				<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 					<div>
-						<label class="form-label">{t('eduStartDate')}</label>
+						<label class="form-label" for="{edu.id}-startDate">{t('eduStartDate')}</label>
 						<input
 							type="month"
+							id="{edu.id}-startDate"
 							class="form-input w-full"
 							value={edu.startDate}
 							oninput={(e) => resumeState.updateEducation(edu.id, { startDate: e.currentTarget.value })}
 						/>
 					</div>
 					<div>
-						<label class="form-label">{t('eduEndDate')}</label>
+						<label class="form-label" for="{edu.id}-endDate">{t('eduEndDate')}</label>
 						<input
 							type="month"
+							id="{edu.id}-endDate"
 							class="form-input w-full"
 							value={edu.endDate}
 							disabled={edu.current}
@@ -155,9 +161,10 @@
 
 				<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 					<div>
-						<label class="form-label">{t('eduGpa')}</label>
+						<label class="form-label" for="{edu.id}-gpa">{t('eduGpa')}</label>
 						<input
 							type="text"
+							id="{edu.id}-gpa"
 							class="form-input w-full"
 							placeholder="1.25/5.0"
 							value={edu.gpa || ''}
@@ -165,9 +172,10 @@
 						/>
 					</div>
 					<div>
-						<label class="form-label">{t('eduHonors')}</label>
+						<label class="form-label" for="{edu.id}-honors">{t('eduHonors')}</label>
 						<input
 							type="text"
+							id="{edu.id}-honors"
 							class="form-input w-full"
 							placeholder="Cum Laude"
 							value={edu.honors || ''}
@@ -177,9 +185,10 @@
 				</div>
 
 				<div>
-					<label class="form-label">{t('eduCoursework')}</label>
+					<label class="form-label" for="{edu.id}-coursework">{t('eduCoursework')}</label>
 					<input
 						type="text"
+						id="{edu.id}-coursework"
 						class="form-input w-full"
 						placeholder="Algorithms, Database Systems"
 						value={edu.relevantCoursework || ''}
@@ -189,7 +198,7 @@
 				</div>
 
 				<div>
-					<label class="form-label">{t('eduBullets')}</label>
+					<p class="form-label">{t('eduBullets')}</p>
 					<p class="text-xs text-ink-faint mb-2">
 						{t('eduBulletHint')}
 					</p>

@@ -67,9 +67,10 @@
 			<div class="space-y-4">
 				<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 					<div>
-						<label class="form-label">{t('expCompany')}</label>
+						<label class="form-label" for="{exp.id}-company">{t('expCompany')}</label>
 						<input
 							type="text"
+							id="{exp.id}-company"
 							class="form-input"
 							placeholder="XYZ Corp"
 							value={exp.company}
@@ -78,9 +79,10 @@
 					</div>
 
 					<div>
-						<label class="form-label">{t('expPosition')}</label>
+						<label class="form-label" for="{exp.id}-position">{t('expPosition')}</label>
 						<input
 							type="text"
+							id="{exp.id}-position"
 							class="form-input"
 							placeholder="Software Engineer"
 							value={exp.position}
@@ -90,9 +92,10 @@
 				</div>
 
 				<div>
-					<label class="form-label">{t('expLocation')}</label>
+					<label class="form-label" for="{exp.id}-location">{t('expLocation')}</label>
 					<input
 						type="text"
+						id="{exp.id}-location"
 						class="form-input"
 						placeholder="Manila, Philippines"
 						value={exp.location}
@@ -102,9 +105,10 @@
 
 				<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 					<div>
-						<label class="form-label">{t('expStartDate')}</label>
+						<label class="form-label" for="{exp.id}-startDate">{t('expStartDate')}</label>
 						<input
 							type="month"
+							id="{exp.id}-startDate"
 							class="form-input"
 							value={exp.startDate}
 							oninput={(e) => resumeState.updateExperience(exp.id, { startDate: e.currentTarget.value })}
@@ -112,9 +116,10 @@
 					</div>
 
 					<div>
-						<label class="form-label">{t('expEndDate')}</label>
+						<label class="form-label" for="{exp.id}-endDate">{t('expEndDate')}</label>
 						<input
 							type="month"
+							id="{exp.id}-endDate"
 							class="form-input"
 							value={exp.endDate}
 							disabled={exp.current}
@@ -140,7 +145,7 @@
 				</div>
 
 				<div>
-					<label class="form-label">{t('expBullets')}</label>
+					<p class="form-label">{t('expBullets')}</p>
 					<p class="text-xs text-ink-faint mb-2">
 						{t('expBulletHint')}
 					</p>

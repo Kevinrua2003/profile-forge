@@ -38,9 +38,10 @@
 
 			<div class="space-y-4">
 				<div>
-					<label class="form-label">{t('awardTitle')}</label>
+					<label class="form-label" for="{award.id}-title">{t('awardTitle')}</label>
 					<input
 						type="text"
+						id="{award.id}-title"
 						class="form-input"
 						placeholder="Presidential Scholar"
 						value={award.title}
@@ -50,9 +51,10 @@
 
 				<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 					<div>
-						<label class="form-label">{t('awardIssuer')}</label>
+						<label class="form-label" for="{award.id}-issuer">{t('awardIssuer')}</label>
 						<input
 							type="text"
+							id="{award.id}-issuer"
 							class="form-input"
 							placeholder="University of Philippines"
 							value={award.issuer}
@@ -60,9 +62,10 @@
 						/>
 					</div>
 					<div>
-						<label class="form-label">{t('awardDate')}</label>
+						<label class="form-label" for="{award.id}-date">{t('awardDate')}</label>
 						<input
 							type="text"
+							id="{award.id}-date"
 							class="form-input"
 							placeholder="2023"
 							value={award.date}
@@ -72,9 +75,10 @@
 				</div>
 
 				<div>
-					<label class="form-label">{t('awardDescription')}</label>
+					<label class="form-label" for="{award.id}-description">{t('awardDescription')}</label>
 					<input
 						type="text"
+						id="{award.id}-description"
 						class="form-input"
 						placeholder="Awarded to top 5% of students for academic excellence"
 						value={award.description || ''}

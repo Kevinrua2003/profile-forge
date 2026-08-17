@@ -1,9 +1,9 @@
 <script lang="ts">
 	let { size = 40, strokeWidth = 4, color = 'currentColor' } = $props();
 
-	const center = size / 2;
-	const radius = (size - strokeWidth) / 2;
-	const circumference = 2 * Math.PI * radius;
+	const center = $derived(size / 2);
+	const radius = $derived((size - strokeWidth) / 2);
+	const circumference = $derived(2 * Math.PI * radius);
 </script>
 
 <div class="flex items-center justify-center">

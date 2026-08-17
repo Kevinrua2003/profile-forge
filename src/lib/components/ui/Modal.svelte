@@ -27,13 +27,16 @@
 {#if isOpen}
 	<div
 		class="fixed inset-0 z-[9999] flex items-center justify-center bg-navy/50 backdrop-blur-sm p-4 sm:p-8"
-		onclick={onClose}
+		role="presentation"
+		onclick={(e) => {
+			if (e.target === e.currentTarget) onClose();
+		}}
+		onkeydown={(e) => e.key === 'Enter' && onClose()}
 		in:fade={{ duration: 150 }}
 		out:fade={{ duration: 120 }}
 	>
 		<div
 			class="relative w-full max-w-md rounded-lg bg-paper p-6 shadow-lg"
-			onclick={(e) => e.stopPropagation()}
 			in:scale={{ duration: 150, start: 0.95 }}
 			out:scale={{ duration: 120, start: 0.95 }}
 		>

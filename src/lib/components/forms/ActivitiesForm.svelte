@@ -66,9 +66,10 @@
 
 			<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
 				<div class="space-y-2">
-					<label class="form-label font-medium">{t('actOrganization')}</label>
+					<label class="form-label font-medium" for="{act.id}-organization">{t('actOrganization')}</label>
 					<input
 						type="text"
+						id="{act.id}-organization"
 						class="form-input w-full"
 						placeholder="Junior Philippines Computer Society"
 						value={act.organization}
@@ -77,9 +78,10 @@
 				</div>
 
 				<div class="space-y-2">
-					<label class="form-label font-medium">{t('actRole')}</label>
+					<label class="form-label font-medium" for="{act.id}-role">{t('actRole')}</label>
 					<input
 						type="text"
+						id="{act.id}-role"
 						class="form-input w-full"
 						placeholder="President"
 						value={act.role}
@@ -88,9 +90,10 @@
 				</div>
 
 				<div class="md:col-span-2 space-y-2">
-					<label class="form-label font-medium">{t('actLocation')}</label>
+					<label class="form-label font-medium" for="{act.id}-location">{t('actLocation')}</label>
 					<input
 						type="text"
+						id="{act.id}-location"
 						class="form-input w-full"
 						placeholder="Metro Manila, Philippines"
 						value={act.location}
@@ -99,9 +102,10 @@
 				</div>
 
 				<div class="space-y-2">
-					<label class="form-label font-medium">{t('actStartDate')}</label>
+					<label class="form-label font-medium" for="{act.id}-startDate">{t('actStartDate')}</label>
 					<input
 						type="month"
+						id="{act.id}-startDate"
 						class="form-input w-full"
 						value={act.startDate}
 						oninput={(e) => resumeState.updateActivity(act.id, { startDate: e.currentTarget.value })}
@@ -109,9 +113,10 @@
 				</div>
 
 				<div class="space-y-2">
-					<label class="form-label font-medium">{t('actEndDate')}</label>
+					<label class="form-label font-medium" for="{act.id}-endDate">{t('actEndDate')}</label>
 					<input
 						type="month"
+						id="{act.id}-endDate"
 						class="form-input w-full mb-0!"
 						value={act.endDate}
 						oninput={(e) => resumeState.updateActivity(act.id, { endDate: e.currentTarget.value })}
@@ -120,7 +125,7 @@
 			</div>
 
 			<div class="mt-6 space-y-3">
-				<label class="form-label font-medium block">{t('actAchievements')}</label>
+				<p class="form-label font-medium block">{t('actAchievements')}</p>
 
 				{#each act.bullets as bullet, bulletIndex (bullet.id)}
 					<BulletItem>

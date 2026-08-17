@@ -39,7 +39,7 @@
 
 	<div class="relative">
 		<select
-			class="form-input w-auto! cursor-pointer appearance-none pr-8"
+			class="form-input w-auto! cursor-pointer appearance-none bg-none pr-8"
 			aria-label={t('langAria')}
 			value={localeState.locale}
 			onchange={(e) => {

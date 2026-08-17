@@ -77,7 +77,7 @@
 						{tab.shortName}
 
 					{#if tab.id === currentTab}
-						<span class="absolute left-0 bottom-0 h-0.5 w-full bg-navy rounded-full" />
+						<span class="absolute left-0 bottom-0 h-0.5 w-full bg-navy rounded-full"></span>
 					{/if}
 				</button>
 			{/each}

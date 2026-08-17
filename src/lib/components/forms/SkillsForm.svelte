@@ -43,9 +43,10 @@
 
 			<div class="space-y-4">
 				<div>
-					<label class="form-label">{t('skillCategoryName')}</label>
+					<label class="form-label" for="{skill.id}-category">{t('skillCategoryName')}</label>
 					<input
 						type="text"
+						id="{skill.id}-category"
 						class="form-input"
 						placeholder="Technical Skills, Languages, Interests, etc."
 						value={skill.category}
@@ -54,9 +55,10 @@
 				</div>
 
 				<div>
-					<label class="form-label">{t('skillItems')}</label>
+					<label class="form-label" for="{skill.id}-items">{t('skillItems')}</label>
 					<input
 						type="text"
+						id="{skill.id}-items"
 						class="form-input"
 						placeholder={getPlaceholder(skill.category)}
 						value={skill.items}
