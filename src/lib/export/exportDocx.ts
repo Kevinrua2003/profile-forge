@@ -17,7 +17,7 @@ export const exportToDocx = async (
 	resumeData: ResumeData,
 	filename: string = 'resume.docx',
 ): Promise<void> => {
-	const { personalInfo, education, experience, activities, skills, awards } = resumeData;
+	const { personalInfo, education, experience, projects, skills, awards } = resumeData;
 
 	const sections: Paragraph[] = [];
 
@@ -112,22 +112,17 @@ export const exportToDocx = async (
 		});
 	}
 
-	// Activities Section
-	if (activities.length > 0) {
-		sections.push(createSectionHeader(t('sectionActivities').toUpperCase()));
-		activities.forEach((act) => {
+	// Projects Section
+	if (projects.length > 0) {
+		sections.push(createSectionHeader(t('sectionProjects').toUpperCase()));
+		projects.forEach((prj) => {
 			sections.push(
-				createEntryHeader(act.organization, act.location),
-				createEntrySubheader(
-					act.role,
-					formatDateRange(act.startDate, act.endDate),
-				),
+				createEntryHeader(prj.name, prj.tech),
+				createTextParagraph(prj.description),
 			);
-			act.bullets
-				.filter((bullet) => bullet?.value?.trim())
-				.forEach((bullet) => {
-					sections.push(createBulletPoint(bullet.value));
-				});
+			if (prj.link) {
+				sections.push(createTextParagraph(prj.link));
+			}
 		});
 	}
 

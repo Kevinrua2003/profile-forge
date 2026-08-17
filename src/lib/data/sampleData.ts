@@ -101,25 +101,22 @@ export const sampleResumeData: ResumeData = {
 			],
 		},
 	],
-	activities: [
+	projects: [
 		{
 			id: '1',
-			organization: 'Junior Philippine Computer Society',
-			role: 'President',
-			location: 'Quezon City, Philippines',
-			startDate: '2023-09',
-			endDate: '2024-05',
-			bullets: [
-				{
-					id: '1',
-					value:
-						'Organized and hosted annual networking events, attracting over 500 attendees',
-				},
-				{
-					id: '2',
-					value: 'Organized and hosted hackathons, attracting over 50 participants',
-				},
-			],
+			name: 'TaskFlow',
+			description:
+				'Full-stack task management app with real-time collaboration, drag-and-drop boards, and role-based permissions.',
+			link: 'github.com/johndoe/taskflow',
+			tech: 'React, Node.js, MongoDB',
+		},
+		{
+			id: '2',
+			name: 'FitTrack',
+			description:
+				'Fitness tracking web app that visualizes workout history and progress with interactive charts.',
+			link: 'github.com/johndoe/fittrack',
+			tech: 'Next.js, TypeScript, PostgreSQL',
 		},
 	],
 	skills: [

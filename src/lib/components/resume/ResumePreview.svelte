@@ -3,7 +3,7 @@
 	import { formatDateRange } from '$lib/utils/formatDate';
 	import { t } from '$lib/i18n/locale.svelte';
 
-	const { personalInfo, education, experience, activities, skills, awards } = $derived(
+	const { personalInfo, education, experience, projects, skills, awards } = $derived(
 		resumeState.resumeData,
 	);
 
@@ -11,7 +11,7 @@
 		Boolean(personalInfo.fullName) ||
 			education.length > 0 ||
 			experience.length > 0 ||
-			activities.length > 0 ||
+			projects.length > 0 ||
 			skills.length > 0 ||
 			awards.length > 0,
 	);
@@ -95,25 +95,22 @@
 		</section>
 	{/if}
 
-	{#if activities.length > 0}
-		<section id="section-activities">
-			<h2 class="resume-section-title">{t('sectionActivities')}</h2>
-			{#each activities as act (act.id)}
+	{#if projects.length > 0}
+		<section id="section-projects">
+			<h2 class="resume-section-title">{t('sectionProjects')}</h2>
+			{#each projects as prj (prj.id)}
 				<div class="resume-entry">
 					<div class="resume-entry-header">
-						<span class="resume-entry-title">{act.organization}</span>
-						<span class="resume-entry-date">{act.location}</span>
+						<span class="resume-entry-title">{prj.name}</span>
+						{#if prj.link}
+							<a class="resume-entry-date" href={prj.link}>{prj.link}</a>
+						{/if}
 					</div>
-					<div class="resume-entry-header">
-						<span class="resume-entry-subtitle">{act.role}</span>
-						<span class="resume-entry-date">{formatDateRange(act.startDate, act.endDate)}</span>
-					</div>
-					{#if act.bullets && act.bullets.length > 0}
-						<ul class="resume-bullets">
-							{#each act.bullets as bullet (bullet.id)}
-								{#if bullet.value}<li>{bullet.value}</li>{/if}
-							{/each}
-						</ul>
+					{#if prj.tech}
+						<div class="resume-entry-subtitle">{prj.tech}</div>
+					{/if}
+					{#if prj.description}
+						<div>{prj.description}</div>
 					{/if}
 				</div>
 			{/each}

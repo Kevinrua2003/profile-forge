@@ -1,17 +1,17 @@
 import {
 	emptyResumeData,
-	type Activity,
 	type Award,
 	type Education,
 	type Experience,
 	type PersonalInfo,
+	type Project,
 	type ResumeData,
 	type Skill,
 } from '$lib/types/resume';
 
 const STORAGE_KEY = 'cv-builder-data';
 
-const ARRAY_KEYS = ['education', 'experience', 'activities', 'skills', 'awards'] as const;
+const ARRAY_KEYS = ['education', 'experience', 'projects', 'skills', 'awards'] as const;
 type ArrayKey = (typeof ARRAY_KEYS)[number];
 type ItemOf<K extends ArrayKey> = ResumeData[K][number];
 
@@ -25,7 +25,7 @@ const isResumeData = (value: unknown): value is ResumeData => {
 		v.personalInfo !== null &&
 		Array.isArray(v.education) &&
 		Array.isArray(v.experience) &&
-		Array.isArray(v.activities) &&
+		Array.isArray(v.projects) &&
 		Array.isArray(v.skills) &&
 		Array.isArray(v.awards)
 	);
@@ -117,18 +117,18 @@ export class ResumeState {
 		this.removeItem('experience', id);
 	}
 
-	// Activities
+	// Projects
 
-	addActivity(item: Activity): void {
-		this.addItem('activities', item);
+	addProject(item: Project): void {
+		this.addItem('projects', item);
 	}
 
-	updateActivity(id: string, patch: Partial<Activity>): void {
-		this.updateItem('activities', id, patch);
+	updateProject(id: string, patch: Partial<Project>): void {
+		this.updateItem('projects', id, patch);
 	}
 
-	removeActivity(id: string): void {
-		this.removeItem('activities', id);
+	removeProject(id: string): void {
+		this.removeItem('projects', id);
 	}
 
 	// Skills

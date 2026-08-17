@@ -40,17 +40,12 @@ export interface Experience {
 	}[];
 }
 
-export interface Activity {
+export interface Project {
 	id: string;
-	organization: string;
-	role: string;
-	location: string;
-	startDate: string;
-	endDate: string;
-	bullets: {
-		id: string;
-		value: string;
-	}[];
+	name: string;
+	description: string;
+	link: string;
+	tech: string;
 }
 
 export interface Skill {
@@ -71,7 +66,7 @@ export interface ResumeData {
 	personalInfo: PersonalInfo;
 	education: Education[];
 	experience: Experience[];
-	activities: Activity[];
+	projects: Project[];
 	skills: Skill[];
 	awards: Award[];
 }
@@ -88,7 +83,7 @@ export const emptyResumeData: ResumeData = {
 	},
 	education: [],
 	experience: [],
-	activities: [],
+	projects: [],
 	skills: [],
 	awards: [],
 };
