@@ -72,7 +72,7 @@
 				{#each tabs as tab (tab.id)}
 					<button
 						onclick={() => onTabClick(tab.id)}
-						class={`relative px-2 py-5 text-sm font-semibold transition-colors flex-1 min-w-0 cursor-pointer rounded-t-md overflow-hidden whitespace-nowrap text-ellipsis ${tab.id === currentTab ? 'text-navy-foreground bg-navy' : 'text-ink-faint hover:bg-mist'}`}
+						class={`relative px-1 py-3 text-sm font-semibold transition-colors flex-1 min-w-0 cursor-pointer rounded-t-md overflow-hidden whitespace-nowrap text-ellipsis ${tab.id === currentTab ? 'text-navy-foreground bg-navy' : 'text-ink-faint hover:bg-mist'}`}
 					>
 						{tab.shortName}
 
