@@ -5,6 +5,10 @@
 		<link rel="icon" href="%sveltekit.assets%/favicon.ico" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="text-scale" content="scale" />
+		<script>
+			const theme = localStorage.getItem('cv-theme') ?? 'dark';
+			if (theme === 'dark') document.documentElement.classList.add('dark');
+		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">

@@ -3,30 +3,50 @@
 @plugin '@tailwindcss/typography';
 
 @theme {
-	--color-canvas: #f3f6f1; /* fondo página - escritorio */
-	--color-paper: #ffffff; /* superficies: cards/paneles */
-	--color-ink: #182430; /* texto principal */
-	--color-ink-soft: #44525f; /* texto secundario */
-	--color-ink-faint: #7d8a8e; /* muted */
-	--color-navy: #1a2332; /* marca primaria (botones primarios, tab activo) */
-	--color-navy-foreground: #ffffff;
-	--color-teal: #2d8b8b; /* ÚNICO accent */
-	--color-seafoam: #a8dadc; /* lavados suaves accent */
-	--color-mist: #edf2ea; /* hover/paneles suaves */
-	--color-line: #e0e6dc; /* bordes */
-	--color-input: #f7f9f5; /* fill inputs */
-	--color-ring: #2d8b8b;
-	--color-destructive: #c0392b;
+	--color-canvas: #eef2f7; 
+	--color-paper: #ffffff; 
+	--color-ink: #1a2332;
+	--color-ink-soft: #475569; 
+	--color-ink-faint: #7d8a9a;
+	--color-navy: #1e3a5f;
+	--color-navy-foreground: #f0f6ff;
+	--color-teal: #2563eb; 
+	--color-seafoam: #dbeafe;
+	--color-mist: #e8eef6;
+	--color-line: #d4dce8;
+	--color-input: #172030; 
+	--color-ring: #2563eb;
+	--color-destructive: #b91c1c;
 	--color-destructive-foreground: #ffffff;
-	--color-accent: #a8dadc;
-	--color-accent-foreground: #1a2332;
+	--color-accent: #dbeafe;
+	--color-accent-foreground: #1e3a5f;
+}
+
+html.dark {
+	--color-canvas: #0f1724;
+	--color-paper: #1a2332;
+	--color-ink: #e2e8f0;
+	--color-ink-soft: #94a3b8;
+	--color-ink-faint: #64748b;
+	--color-navy: #e0ecff;
+	--color-navy-foreground: #0f1724;
+	--color-teal: #60a5fa;
+	--color-seafoam: #1e2d4a;
+	--color-mist: #1e293b;
+	--color-line: #334155;
+	--color-input: #172030;
+	--color-ring: #60a5fa;
+	--color-destructive: #f87171;
+	--color-destructive-foreground: #ffffff;
+	--color-accent: #1e2d4a;
+	--color-accent-foreground: #e2e8f0;
 }
 
 :root {
 	--font-resume-body: 'Poppins', sans-serif;
 }
 
-/* Base Styles */
+
 @layer base {
 	* {
 		font-family: 'Poppins', 'OCR A Std', monospace, Tahoma, Verdana, sans-serif;
@@ -65,7 +85,7 @@
 	}
 }
 
-/* Resume Component Styles */
+
 @layer components {
 	.resume-page {
 		@apply bg-white shadow-lg mx-auto text-black;
@@ -116,7 +136,7 @@
 		@apply p-5 border border-line bg-paper rounded-xl shadow-sm transition-all hover:border-teal/40;
 	}
 
-	/* Form Components */
+	
 	.form-label {
 		@apply block text-sm font-medium text-ink;
 	}
@@ -124,13 +144,14 @@
 	.form-input {
 		@apply w-full text-base bg-input border border-line text-ink rounded-lg px-3.5 py-2.5 transition-colors;
 		@apply placeholder:text-ink-faint/70;
+		@apply text-black;
 		@apply focus:ring-2 focus:ring-ring/60 focus:border-teal/50;
 		@apply focus:outline-hidden;
 		@apply disabled:opacity-60;
 	}
 }
 
-/* Shared Component Classes */
+
 @layer components {
 	.btn {
 		@apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 disabled:opacity-60 disabled:pointer-events-none;
@@ -161,7 +182,6 @@
 	}
 }
 
-/* Print Overrides */
 @media print {
 	@page {
 		margin: 0;
