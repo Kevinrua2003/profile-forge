@@ -136,7 +136,6 @@
 							onchange={(e) =>
 								resumeState.updateExperience(exp.id, {
 									current: e.currentTarget.checked,
-									endDate: e.currentTarget.checked ? '' : exp.endDate,
 								})}
 							class="w-4 h-4"
 						/>

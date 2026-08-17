@@ -14,14 +14,14 @@
 	import SkillsForm from './forms/SkillsForm.svelte';
 	import AwardsForm from './forms/AwardsForm.svelte';
 
-	const tabs = [
+	const tabs = $derived([
 		{ id: 1, name: t('tabPersonalName'), shortName: t('tabPersonalShort') },
 		{ id: 2, name: t('tabEducationName'), shortName: t('tabEducationShort') },
 		{ id: 3, name: t('tabExperienceName'), shortName: t('tabExperienceShort') },
 		{ id: 4, name: t('tabActivitiesName'), shortName: t('tabActivitiesShort') },
 		{ id: 5, name: t('tabSkillsName'), shortName: t('tabSkillsShort') },
 		{ id: 6, name: t('tabAwardsName'), shortName: t('tabAwardsShort') },
-	];
+	]);
 
 	let currentTab = $state(1);
 	let previewScale = $state(0.6);

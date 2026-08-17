@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { X } from 'lucide-svelte';
+	import { onMount } from 'svelte';
 	import { fade, scale } from 'svelte/transition';
 	import CustomTooltip from './CustomTooltip.svelte';
 	import { t } from '$lib/i18n/locale.svelte';
@@ -16,10 +17,44 @@
 		onClose?: () => void;
 	} = $props();
 
-	$effect(() => {
-		if (isOpen) document.body.style.overflow = 'hidden';
-		else document.body.style.overflow = 'unset';
+	let dialogEl = $state<HTMLDivElement | undefined>();
+	let previouslyFocused = $state<HTMLElement | null>(null);
+
+	const FOCUSABLE =
+		'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+	// The modal only renders while isOpen, so mount/open and destroy/close align.
+	onMount(() => {
+		document.body.style.overflow = 'hidden';
+		previouslyFocused = document.activeElement as HTMLElement;
+		dialogEl?.focus();
+
+		return () => {
+			document.body.style.overflow = 'unset';
+			previouslyFocused?.focus();
+			previouslyFocused = null;
+		};
 	});
+
+	function trapFocus(event: KeyboardEvent) {
+		if (event.key !== 'Tab' || !dialogEl) return;
+
+		const focusables = [...dialogEl.querySelectorAll<HTMLElement>(FOCUSABLE)].filter(
+			(el) => el.offsetParent !== null,
+		);
+		if (focusables.length === 0) return;
+
+		const first = focusables[0];
+		const last = focusables[focusables.length - 1];
+
+		if (event.shiftKey && (document.activeElement === first || document.activeElement === dialogEl)) {
+			event.preventDefault();
+			last.focus();
+		} else if (!event.shiftKey && document.activeElement === last) {
+			event.preventDefault();
+			first.focus();
+		}
+	}
 </script>
 
 <svelte:window onkeydown={(e) => e.key === 'Escape' && onClose()} />
@@ -31,11 +66,17 @@
 		onclick={(e) => {
 			if (e.target === e.currentTarget) onClose();
 		}}
-		onkeydown={(e) => e.key === 'Enter' && onClose()}
+		onkeydown={(e) => e.key === 'Escape' && onClose()}
 		in:fade={{ duration: 150 }}
 		out:fade={{ duration: 120 }}
 	>
 		<div
+			bind:this={dialogEl}
+			role="dialog"
+			aria-modal="true"
+			aria-labelledby="confirm-dialog-title"
+			tabindex="-1"
+			onkeydown={trapFocus}
 			class="relative w-full max-w-md rounded-lg bg-paper p-6 shadow-lg"
 			in:scale={{ duration: 150, start: 0.95 }}
 			out:scale={{ duration: 120, start: 0.95 }}
@@ -58,7 +99,7 @@
 			</div>
 
 			<div>
-				<h2 class="text-lg font-semibold text-ink">{t('confirmAction')}</h2>
+				<h2 id="confirm-dialog-title" class="text-lg font-semibold text-ink">{t('confirmAction')}</h2>
 
 				<p class="mt-2 text-sm text-ink-soft">{message}</p>
 

@@ -151,7 +151,6 @@
 							onchange={(e) =>
 								resumeState.updateEducation(edu.id, {
 									current: e.currentTarget.checked,
-									endDate: e.currentTarget.checked ? '' : edu.endDate,
 								})}
 							class="w-4 h-4"
 						/>

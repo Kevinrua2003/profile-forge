@@ -39,12 +39,11 @@
 
 	<div class="relative">
 		<select
-			class="form-input w-auto! cursor-pointer appearance-none bg-none px-2 pr-8"
+			class="btn-outline rounded w-auto! cursor-pointer appearance-none bg-none px-2 pr-8"
 			aria-label={t('langAria')}
 			value={localeState.locale}
 			onchange={(e) => {
 				localeState.setLocale(e.currentTarget.value as 'en' | 'es');
-				window.location.reload();
 				}}
 		>
 			<option value="en">{t('langEnglish')}</option>

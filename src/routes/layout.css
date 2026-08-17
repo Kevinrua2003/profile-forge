@@ -7,7 +7,7 @@
 	--color-paper: #ffffff; 
 	--color-ink: #1a2332;
 	--color-ink-soft: #475569; 
-	--color-ink-faint: #7d8a9a;
+	--color-ink-faint: #5f6f85;
 	--color-navy: #1e3a5f;
 	--color-navy-foreground: #f0f6ff;
 	--color-teal: #2563eb; 
@@ -27,7 +27,7 @@ html.dark {
 	--color-paper: #1a2332;
 	--color-ink: #e2e8f0;
 	--color-ink-soft: #94a3b8;
-	--color-ink-faint: #64748b;
+	--color-ink-faint: #7f90a5;
 	--color-navy: #e0ecff;
 	--color-navy-foreground: #0f1724;
 	--color-teal: #60a5fa;
@@ -37,7 +37,7 @@ html.dark {
 	--color-input: #172030;
 	--color-ring: #60a5fa;
 	--color-destructive: #f87171;
-	--color-destructive-foreground: #ffffff;
+	--color-destructive-foreground: #0f1724;
 	--color-accent: #1e2d4a;
 	--color-accent-foreground: #e2e8f0;
 }
@@ -194,5 +194,16 @@ html.dark {
 	}
 	.no-print {
 		@apply hidden!;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	::before,
+	::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
 	}
 }
