@@ -1,8 +1,9 @@
 <script lang="ts">
 	import { Plus } from 'lucide-svelte';
+	import { t } from '$lib/i18n/locale.svelte';
 
 	let {
-		label = 'Add',
+		label = t('addDefault'),
 		onclick,
 		className = '',
 	}: {

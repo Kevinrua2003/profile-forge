@@ -10,6 +10,7 @@
 	import Modal from '$lib/components/ui/Modal.svelte';
 	import LoadReset from '$lib/components/ui/LoadReset.svelte';
 	import { resumeState } from '$lib/state/resume.svelte';
+	import { localeState, t } from '$lib/i18n/locale.svelte';
 
 	let { children } = $props();
 
@@ -18,18 +19,23 @@
 			localStorage.setItem('cv-builder-data', JSON.stringify(resumeState.resumeData));
 		}
 	});
+
+	$effect(() => {
+		const { lang } = document.documentElement;
+		if (lang !== localeState.locale) document.documentElement.lang = localeState.locale;
+	});
 </script>
 
 <svelte:head>
-	<title>CV Builder</title>
+	<title>{t('metaTitle')}</title>
 	<meta
 		name="description"
-		content="Create a professional resume quickly and easily with the CV Builder."
+		content={t('metaDescription')}
 	/>
-	<meta property="og:title" content="CV Builder" />
+	<meta property="og:title" content={t('metaTitle')} />
 	<meta
 		property="og:description"
-		content="Create a professional resume quickly and easily with the CV Builder."
+		content={t('metaDescription')}
 	/>
 </svelte:head>
 

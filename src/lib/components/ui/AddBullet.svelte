@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { Plus } from 'lucide-svelte';
+	import { t } from '$lib/i18n/locale.svelte';
 
 	let { onclick }: { onclick: () => void } = $props();
 </script>
@@ -12,5 +13,5 @@
 	<span>
 		<Plus size={16} />
 	</span>
-	<span>Add bullet point</span>
+	<span>{t('addBullet')}</span>
 </button>

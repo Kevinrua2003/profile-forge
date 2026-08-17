@@ -9,6 +9,7 @@
 	import RemoveBullet from '../ui/RemoveBullet.svelte';
 	import AddButton from '../ui/AddButton.svelte';
 	import NoItem from '../ui/NoItem.svelte';
+	import { t } from '$lib/i18n/locale.svelte';
 
 	function handleAdd() {
 		const newEducation: Education = {
@@ -60,7 +61,7 @@
 	{#each resumeState.resumeData.education as edu, index (edu.id)}
 		<CardItem>
 			<CardItemHeader
-				title="Education"
+				title={t('sectionEducation')}
 				index={index}
 				itemsCount={resumeState.resumeData.education.length}
 				onmoveup={() => resumeState.moveItem('education', edu.id, -1)}
@@ -70,7 +71,7 @@
 
 			<div class="space-y-4 mt-4">
 				<div>
-					<label class="form-label">Institution</label>
+					<label class="form-label">{t('eduInstitution')}</label>
 					<input
 						type="text"
 						class="form-input w-full"
@@ -82,7 +83,7 @@
 
 				<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 					<div>
-						<label class="form-label">Degree</label>
+						<label class="form-label">{t('eduDegree')}</label>
 						<input
 							type="text"
 							class="form-input w-full"
@@ -92,7 +93,7 @@
 						/>
 					</div>
 					<div>
-						<label class="form-label">Field of Study</label>
+						<label class="form-label">{t('eduField')}</label>
 						<input
 							type="text"
 							class="form-input w-full"
@@ -104,7 +105,7 @@
 				</div>
 
 				<div>
-					<label class="form-label">Location</label>
+					<label class="form-label">{t('eduLocation')}</label>
 					<input
 						type="text"
 						class="form-input w-full"
@@ -116,7 +117,7 @@
 
 				<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 					<div>
-						<label class="form-label">Start Date</label>
+						<label class="form-label">{t('eduStartDate')}</label>
 						<input
 							type="month"
 							class="form-input w-full"
@@ -125,7 +126,7 @@
 						/>
 					</div>
 					<div>
-						<label class="form-label">End Date (or Expected)</label>
+						<label class="form-label">{t('eduEndDate')}</label>
 						<input
 							type="month"
 							class="form-input w-full"
@@ -148,13 +149,13 @@
 								})}
 							class="w-4 h-4"
 						/>
-						<span class="text-sm">I currently studying</span>
+						<span class="text-sm">{t('eduCurrent')}</span>
 					</label>
 				</div>
 
 				<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 					<div>
-						<label class="form-label">GPA (optional)</label>
+						<label class="form-label">{t('eduGpa')}</label>
 						<input
 							type="text"
 							class="form-input w-full"
@@ -164,7 +165,7 @@
 						/>
 					</div>
 					<div>
-						<label class="form-label">Honors (optional)</label>
+						<label class="form-label">{t('eduHonors')}</label>
 						<input
 							type="text"
 							class="form-input w-full"
@@ -176,7 +177,7 @@
 				</div>
 
 				<div>
-					<label class="form-label">Relevant Coursework (optional)</label>
+					<label class="form-label">{t('eduCoursework')}</label>
 					<input
 						type="text"
 						class="form-input w-full"
@@ -188,9 +189,9 @@
 				</div>
 
 				<div>
-					<label class="form-label">Bullet Points</label>
+					<label class="form-label">{t('eduBullets')}</label>
 					<p class="text-xs text-ink-faint mb-2">
-						Start each bullet with a strong action verb. Quantify achievements when possible.
+						{t('eduBulletHint')}
 					</p>
 
 					{#each edu.bullets as bullet, bulletIndex (bullet.id)}
@@ -215,8 +216,8 @@
 	{/each}
 
 	{#if resumeState.resumeData.education.length === 0}
-		<NoItem message="No education added yet." />
+		<NoItem message={t('eduNoItems')} />
 	{/if}
 
-	<AddButton label="Add Education" onclick={handleAdd} />
+	<AddButton label={t('eduAdd')} onclick={handleAdd} />
 </div>

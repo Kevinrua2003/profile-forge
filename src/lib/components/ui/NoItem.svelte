@@ -1,7 +1,8 @@
 <script lang="ts">
 	import { Inbox } from 'lucide-svelte';
+	import { t } from '$lib/i18n/locale.svelte';
 
-	let { message = 'No items added yet.' }: { message?: string } = $props();
+	let { message = t('noItemsDefault') }: { message?: string } = $props();
 </script>
 
 <div class="text-center py-10 border-2 border-dashed border-line rounded-lg">

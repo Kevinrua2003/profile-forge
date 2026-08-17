@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { ChevronDown, ChevronUp } from 'lucide-svelte';
+	import { t } from '$lib/i18n/locale.svelte';
 
 	interface Tab {
 		id: number;
@@ -31,7 +32,7 @@
 
 <svelte:window onmousedown={handleClickOutside} />
 
-<div aria-label="Tabs" class="w-full">
+<div aria-label={t('tabsAria')} class="w-full">
 	<!-- Mobile -->
 	<div bind:this={dropdownEl} class="sm:hidden relative">
 		<div class="border border-line rounded-xl bg-paper shadow-sm overflow-hidden">
@@ -67,13 +68,13 @@
 
 	<!-- Desktop -->
 	<div class="hidden sm:block">
-		<div class="flex border-b border-line">
-			{#each tabs as tab (tab.id)}
-				<button
-					onclick={() => onTabClick(tab.id)}
-					class={`relative px-4 py-5 text-sm font-semibold transition-colors flex-1 cursor-pointer rounded-t-md ${tab.id === currentTab ? 'text-navy-foreground bg-navy' : 'text-ink-faint hover:bg-mist'}`}
-				>
-					{tab.shortName}
+<div class="flex border-b border-line">
+				{#each tabs as tab (tab.id)}
+					<button
+						onclick={() => onTabClick(tab.id)}
+						class={`relative px-2 py-5 text-sm font-semibold transition-colors flex-1 min-w-0 cursor-pointer rounded-t-md overflow-hidden whitespace-nowrap text-ellipsis ${tab.id === currentTab ? 'text-navy-foreground bg-navy' : 'text-ink-faint hover:bg-mist'}`}
+					>
+						{tab.shortName}
 
 					{#if tab.id === currentTab}
 						<span class="absolute left-0 bottom-0 h-0.5 w-full bg-navy rounded-full" />

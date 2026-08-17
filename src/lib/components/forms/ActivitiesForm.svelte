@@ -9,6 +9,7 @@
 	import RemoveBullet from '../ui/RemoveBullet.svelte';
 	import AddButton from '../ui/AddButton.svelte';
 	import NoItem from '../ui/NoItem.svelte';
+	import { t } from '$lib/i18n/locale.svelte';
 
 	function handleAdd() {
 		const newActivity: Activity = {
@@ -55,7 +56,7 @@
 	{#each resumeState.resumeData.activities as act, index (act.id)}
 		<CardItem>
 			<CardItemHeader
-				title="Activity"
+				title={t('actOrganization')}
 				index={index}
 				itemsCount={resumeState.resumeData.activities.length}
 				onmoveup={() => resumeState.moveItem('activities', act.id, -1)}
@@ -65,7 +66,7 @@
 
 			<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
 				<div class="space-y-2">
-					<label class="form-label font-medium">Organization</label>
+					<label class="form-label font-medium">{t('actOrganization')}</label>
 					<input
 						type="text"
 						class="form-input w-full"
@@ -76,7 +77,7 @@
 				</div>
 
 				<div class="space-y-2">
-					<label class="form-label font-medium">Role / Position</label>
+					<label class="form-label font-medium">{t('actRole')}</label>
 					<input
 						type="text"
 						class="form-input w-full"
@@ -87,7 +88,7 @@
 				</div>
 
 				<div class="md:col-span-2 space-y-2">
-					<label class="form-label font-medium">Location</label>
+					<label class="form-label font-medium">{t('actLocation')}</label>
 					<input
 						type="text"
 						class="form-input w-full"
@@ -98,7 +99,7 @@
 				</div>
 
 				<div class="space-y-2">
-					<label class="form-label font-medium">Start Date</label>
+					<label class="form-label font-medium">{t('actStartDate')}</label>
 					<input
 						type="month"
 						class="form-input w-full"
@@ -108,7 +109,7 @@
 				</div>
 
 				<div class="space-y-2">
-					<label class="form-label font-medium">End Date</label>
+					<label class="form-label font-medium">{t('actEndDate')}</label>
 					<input
 						type="month"
 						class="form-input w-full mb-0!"
@@ -119,7 +120,7 @@
 			</div>
 
 			<div class="mt-6 space-y-3">
-				<label class="form-label font-medium block">Key Achievements &amp; Responsibilities</label>
+				<label class="form-label font-medium block">{t('actAchievements')}</label>
 
 				{#each act.bullets as bullet, bulletIndex (bullet.id)}
 					<BulletItem>
@@ -142,8 +143,8 @@
 	{/each}
 
 	{#if resumeState.resumeData.activities.length === 0}
-		<NoItem message="No activities added yet." />
+		<NoItem message={t('actNoItems')} />
 	{/if}
 
-	<AddButton label="Add Activity" onclick={handleAdd} />
+	<AddButton label={t('actAdd')} onclick={handleAdd} />
 </div>

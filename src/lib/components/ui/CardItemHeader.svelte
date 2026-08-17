@@ -2,6 +2,7 @@
 	import { ArrowDown, ArrowUp, Minus } from 'lucide-svelte';
 	import CustomTooltip from './CustomTooltip.svelte';
 	import { resumeState } from '$lib/state/resume.svelte';
+	import { t } from '$lib/i18n/locale.svelte';
 
 	let {
 		title,
@@ -20,10 +21,7 @@
 	} = $props();
 
 	function confirmRemove() {
-		resumeState.openConfirm(
-			`Are you sure you want to remove this ${title} ${index + 1} item?`,
-			onremove,
-		);
+		resumeState.openConfirm(t('confirmRemove', { title, n: index + 1 }), onremove);
 	}
 </script>
 
@@ -35,7 +33,7 @@
 
 	<div class="flex gap-2">
 		{#if index > 0}
-			<CustomTooltip label="Move Up" position="bottom">
+			<CustomTooltip label={t('moveUp')} position="bottom">
 				{#snippet trigger(setVisible)}
 					<button
 						type="button"
@@ -45,7 +43,7 @@
 						}}
 						onfocus={() => setVisible(true)}
 						onblur={() => setVisible(false)}
-						aria-label="Move Up"
+						aria-label={t('moveUp')}
 						class="icon-btn bg-mist hover:bg-seafoam/50"
 					>
 						<ArrowUp size={16} />
@@ -55,7 +53,7 @@
 		{/if}
 
 		{#if index < itemsCount - 1}
-			<CustomTooltip label="Move Down" position="bottom">
+			<CustomTooltip label={t('moveDown')} position="bottom">
 				{#snippet trigger(setVisible)}
 					<button
 						type="button"
@@ -65,7 +63,7 @@
 						}}
 						onfocus={() => setVisible(true)}
 						onblur={() => setVisible(false)}
-						aria-label="Move Down"
+						aria-label={t('moveDown')}
 						class="icon-btn bg-mist hover:bg-seafoam/50"
 					>
 						<ArrowDown size={16} />
@@ -74,7 +72,7 @@
 			</CustomTooltip>
 		{/if}
 
-		<CustomTooltip label="Remove" position="bottom">
+		<CustomTooltip label={t('remove')} position="bottom">
 			{#snippet trigger(setVisible)}
 					<button
 						type="button"
@@ -84,7 +82,7 @@
 						}}
 						onfocus={() => setVisible(true)}
 						onblur={() => setVisible(false)}
-						aria-label="Remove"
+						aria-label={t('remove')}
 						class="icon-btn bg-destructive text-destructive-foreground hover:bg-destructive/85"
 					>
 						<Minus size={16} />

@@ -6,6 +6,7 @@
 	import CardItemHeader from '../ui/CardItemHeader.svelte';
 	import AddButton from '../ui/AddButton.svelte';
 	import NoItem from '../ui/NoItem.svelte';
+	import { t } from '$lib/i18n/locale.svelte';
 
 	function handleAdd() {
 		const newAward: Award = {
@@ -21,13 +22,13 @@
 
 <div class="flex flex-col gap-6">
 	<p class="text-sm text-ink-faint">
-		Include honors, awards, scholarships, and publications. This section is optional.
+		{t('awardsHint')}
 	</p>
 
 	{#each resumeState.resumeData.awards as award, index (award.id)}
 		<CardItem>
 			<CardItemHeader
-				title="Award"
+				title={t('awardTitle')}
 				index={index}
 				itemsCount={resumeState.resumeData.awards.length}
 				onmoveup={() => resumeState.moveItem('awards', award.id, -1)}
@@ -37,7 +38,7 @@
 
 			<div class="space-y-4">
 				<div>
-					<label class="form-label">Award / Honor Title</label>
+					<label class="form-label">{t('awardTitle')}</label>
 					<input
 						type="text"
 						class="form-input"
@@ -49,7 +50,7 @@
 
 				<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 					<div>
-						<label class="form-label">Issuing Organization</label>
+						<label class="form-label">{t('awardIssuer')}</label>
 						<input
 							type="text"
 							class="form-input"
@@ -59,7 +60,7 @@
 						/>
 					</div>
 					<div>
-						<label class="form-label">Date / Year</label>
+						<label class="form-label">{t('awardDate')}</label>
 						<input
 							type="text"
 							class="form-input"
@@ -71,7 +72,7 @@
 				</div>
 
 				<div>
-					<label class="form-label">Description (optional)</label>
+					<label class="form-label">{t('awardDescription')}</label>
 					<input
 						type="text"
 						class="form-input"
@@ -85,8 +86,8 @@
 	{/each}
 
 	{#if resumeState.resumeData.awards.length === 0}
-		<NoItem message="No awards added yet." />
+		<NoItem message={t('awardNoItems')} />
 	{/if}
 
-	<AddButton label="Add Award / Honor" onclick={handleAdd} />
+	<AddButton label={t('awardAdd')} onclick={handleAdd} />
 </div>

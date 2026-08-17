@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { resumeState } from '$lib/state/resume.svelte';
 	import { formatDateRange } from '$lib/utils/formatDate';
+	import { t } from '$lib/i18n/locale.svelte';
 
 	const { personalInfo, education, experience, activities, skills, awards } = $derived(
 		resumeState.resumeData,
@@ -40,7 +41,7 @@
 
 	{#if education.length > 0}
 		<section id="section-education">
-			<h2 class="resume-section-title">Education</h2>
+			<h2 class="resume-section-title">{t('sectionEducation')}</h2>
 			{#each education as edu (edu.id)}
 				<div class="resume-entry">
 					<div class="resume-entry-header">
@@ -50,13 +51,13 @@
 					<div class="resume-entry-header">
 						<span class="resume-entry-subtitle">
 							{edu.degree}
-							{#if edu.field} in {edu.field}{/if}
+							{#if edu.field}{t('fieldIn')}{edu.field}{/if}
 						</span>
 						<span class="resume-entry-date">{formatDateRange(edu.startDate, edu.endDate, edu.current)}</span>
 					</div>
-					{#if edu.gpa}<div>GPA: {edu.gpa}</div>{/if}
+					{#if edu.gpa}<div>{t('gpaLabel')}{edu.gpa}</div>{/if}
 					{#if edu.honors}<div>{edu.honors}</div>{/if}
-					{#if edu.relevantCoursework}<div>Relevant Coursework: {edu.relevantCoursework}</div>{/if}
+					{#if edu.relevantCoursework}<div>{t('courseworkLabel')}{edu.relevantCoursework}</div>{/if}
 					{#if edu.bullets && edu.bullets.length > 0}
 						<ul class="resume-bullets">
 							{#each edu.bullets as bullet (bullet.id)}
@@ -71,7 +72,7 @@
 
 	{#if experience.length > 0}
 		<section id="section-experience">
-			<h2 class="resume-section-title">Experience</h2>
+			<h2 class="resume-section-title">{t('sectionExperience')}</h2>
 			{#each experience as exp (exp.id)}
 				<div class="resume-entry">
 					<div class="resume-entry-header">
@@ -96,7 +97,7 @@
 
 	{#if activities.length > 0}
 		<section id="section-activities">
-			<h2 class="resume-section-title">Leadership &amp; Activities</h2>
+			<h2 class="resume-section-title">{t('sectionActivities')}</h2>
 			{#each activities as act (act.id)}
 				<div class="resume-entry">
 					<div class="resume-entry-header">
@@ -121,7 +122,7 @@
 
 	{#if skills.length > 0}
 		<section id="section-skills">
-			<h2 class="resume-section-title">Skills &amp; Interests</h2>
+			<h2 class="resume-section-title">{t('sectionSkills')}</h2>
 			{#each skills as skill (skill.id)}
 				<div>
 					<strong>{skill.category}:</strong> {skill.items}
@@ -132,7 +133,7 @@
 
 	{#if awards.length > 0}
 		<section id="section-awards">
-			<h2 class="resume-section-title">Honors &amp; Awards</h2>
+			<h2 class="resume-section-title">{t('sectionAwards')}</h2>
 			{#each awards as award (award.id)}
 				<div class="resume-entry">
 					<div class="resume-entry-header">
@@ -152,8 +153,8 @@
 
 	{#if !hasContent}
 		<div class="text-center text-foreground/60 py-20">
-			<p class="font-semibold text-lg">Your resume preview will appear here</p>
-			<p class="text-sm mt-2">Start by filling in your personal information</p>
+			<p class="font-semibold text-lg">{t('emptyPreviewTitle')}</p>
+			<p class="text-sm mt-2">{t('emptyPreviewText')}</p>
 		</div>
 	{/if}
 </div>

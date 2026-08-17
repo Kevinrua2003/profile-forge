@@ -1,10 +1,11 @@
 <script lang="ts">
 	import { resumeState } from '$lib/state/resume.svelte';
+	import { t } from '$lib/i18n/locale.svelte';
 </script>
 
 <form class="flex flex-col gap-4">
 	<div>
-		<label class="form-label" for="fullName">Full Name</label>
+		<label class="form-label" for="fullName">{t('personalFullName')}</label>
 		<input
 			id="fullName"
 			type="text"
@@ -17,7 +18,7 @@
 
 	<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 		<div>
-			<label class="form-label" for="email">Email</label>
+			<label class="form-label" for="email">{t('personalEmail')}</label>
 			<input
 				id="email"
 				type="email"
@@ -29,7 +30,7 @@
 		</div>
 
 		<div>
-			<label class="form-label" for="phone">Phone</label>
+			<label class="form-label" for="phone">{t('personalPhone')}</label>
 			<input
 				id="phone"
 				type="tel"
@@ -42,7 +43,7 @@
 	</div>
 
 	<div>
-		<label class="form-label" for="address">Location</label>
+		<label class="form-label" for="address">{t('personalAddress')}</label>
 		<input
 			id="address"
 			type="text"
@@ -54,7 +55,7 @@
 	</div>
 
 	<div>
-		<label class="form-label" for="linkedin">LinkedIn (optional)</label>
+		<label class="form-label" for="linkedin">{t('personalLinkedin')}</label>
 		<input
 			id="linkedin"
 			type="text"
@@ -66,7 +67,7 @@
 	</div>
 
 	<div>
-		<label class="form-label" for="portfolio">Portfolio (optional)</label>
+		<label class="form-label" for="portfolio">{t('personalPortfolio')}</label>
 		<input
 			id="portfolio"
 			type="text"
@@ -78,7 +79,7 @@
 	</div>
 
 	<div>
-		<label class="form-label" for="github">GitHub (optional)</label>
+		<label class="form-label" for="github">{t('personalGithub')}</label>
 		<input
 			id="github"
 			type="text"

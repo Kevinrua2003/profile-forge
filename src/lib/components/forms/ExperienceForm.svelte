@@ -8,6 +8,7 @@
 	import AddBullet from '../ui/AddBullet.svelte';
 	import RemoveBullet from '../ui/RemoveBullet.svelte';
 	import AddButton from '../ui/AddButton.svelte';
+	import { t } from '$lib/i18n/locale.svelte';
 
 	function handleAdd() {
 		const newExperience: Experience = {
@@ -55,7 +56,7 @@
 	{#each resumeState.resumeData.experience as exp, index (exp.id)}
 		<CardItem>
 			<CardItemHeader
-				title="Experience"
+				title={t('sectionExperience')}
 				index={index}
 				itemsCount={resumeState.resumeData.experience.length}
 				onmoveup={() => resumeState.moveItem('experience', exp.id, -1)}
@@ -66,7 +67,7 @@
 			<div class="space-y-4">
 				<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 					<div>
-						<label class="form-label">Company / Organization</label>
+						<label class="form-label">{t('expCompany')}</label>
 						<input
 							type="text"
 							class="form-input"
@@ -77,7 +78,7 @@
 					</div>
 
 					<div>
-						<label class="form-label">Position / Title</label>
+						<label class="form-label">{t('expPosition')}</label>
 						<input
 							type="text"
 							class="form-input"
@@ -89,7 +90,7 @@
 				</div>
 
 				<div>
-					<label class="form-label">Location</label>
+					<label class="form-label">{t('expLocation')}</label>
 					<input
 						type="text"
 						class="form-input"
@@ -101,7 +102,7 @@
 
 				<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 					<div>
-						<label class="form-label">Start Date</label>
+						<label class="form-label">{t('expStartDate')}</label>
 						<input
 							type="month"
 							class="form-input"
@@ -111,7 +112,7 @@
 					</div>
 
 					<div>
-						<label class="form-label">End Date</label>
+						<label class="form-label">{t('expEndDate')}</label>
 						<input
 							type="month"
 							class="form-input"
@@ -134,14 +135,14 @@
 								})}
 							class="w-4 h-4"
 						/>
-						<span class="text-sm">I currently work here</span>
+						<span class="text-sm">{t('expCurrent')}</span>
 					</label>
 				</div>
 
 				<div>
-					<label class="form-label">Bullet Points</label>
+					<label class="form-label">{t('expBullets')}</label>
 					<p class="text-xs text-ink-faint mb-2">
-						Start each bullet with a strong action verb. Quantify achievements when possible.
+						{t('expBulletHint')}
 					</p>
 
 					{#each exp.bullets as bullet, bulletIndex (bullet.id)}
@@ -165,5 +166,5 @@
 		</CardItem>
 	{/each}
 
-	<AddButton label="Add Experience" onclick={handleAdd} />
+	<AddButton label={t('expAdd')} onclick={handleAdd} />
 </div>

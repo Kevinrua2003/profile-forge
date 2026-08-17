@@ -10,6 +10,7 @@ import {
 } from 'docx';
 import type { ResumeData } from '$lib/types/resume';
 import { formatDateRange } from '$lib/utils/formatDate';
+import { t } from '$lib/i18n/locale.svelte';
 import { saveBlob } from './download';
 
 export const exportToDocx = async (
@@ -66,23 +67,23 @@ export const exportToDocx = async (
 
 	// Education Section
 	if (education.length > 0) {
-		sections.push(createSectionHeader('EDUCATION'));
+		sections.push(createSectionHeader(t('sectionEducation').toUpperCase()));
 		education.forEach((edu) => {
 			sections.push(
 				createEntryHeader(edu.institution, edu.location),
 				createEntrySubheader(
-					`${edu.degree}${edu.field ? ` in ${edu.field}` : ''}`,
+					`${edu.degree}${edu.field ? `${t('fieldIn')}${edu.field}` : ''}`,
 					formatDateRange(edu.startDate, edu.endDate, edu.current),
 				),
 			);
 			if (edu.gpa) {
-				sections.push(createTextParagraph(`GPA: ${edu.gpa}`));
+				sections.push(createTextParagraph(`${t('gpaLabel')}${edu.gpa}`));
 			}
 			if (edu.honors) {
 				sections.push(createTextParagraph(edu.honors));
 			}
 			if (edu.relevantCoursework) {
-				sections.push(createTextParagraph(`Relevant Coursework: ${edu.relevantCoursework}`));
+				sections.push(createTextParagraph(`${t('courseworkLabel')}${edu.relevantCoursework}`));
 			}
 			edu.bullets
 				.filter((bullet) => bullet?.value?.trim())
@@ -94,7 +95,7 @@ export const exportToDocx = async (
 
 	// Experience Section
 	if (experience.length > 0) {
-		sections.push(createSectionHeader('EXPERIENCE'));
+		sections.push(createSectionHeader(t('sectionExperience').toUpperCase()));
 		experience.forEach((exp) => {
 			sections.push(
 				createEntryHeader(exp.company, exp.location),
@@ -113,7 +114,7 @@ export const exportToDocx = async (
 
 	// Activities Section
 	if (activities.length > 0) {
-		sections.push(createSectionHeader('LEADERSHIP & ACTIVITIES'));
+		sections.push(createSectionHeader(t('sectionActivities').toUpperCase()));
 		activities.forEach((act) => {
 			sections.push(
 				createEntryHeader(act.organization, act.location),
@@ -132,7 +133,7 @@ export const exportToDocx = async (
 
 	// Skills Section
 	if (skills.length > 0) {
-		sections.push(createSectionHeader('SKILLS & INTERESTS'));
+		sections.push(createSectionHeader(t('sectionSkills').toUpperCase()));
 		skills.forEach((skill) => {
 			sections.push(
 				new Paragraph({
@@ -157,7 +158,7 @@ export const exportToDocx = async (
 
 	// Awards Section
 	if (awards.length > 0) {
-		sections.push(createSectionHeader('HONORS & AWARDS'));
+		sections.push(createSectionHeader(t('sectionAwards').toUpperCase()));
 		awards.forEach((award) => {
 			sections.push(createEntryHeader(award.title, award.date));
 			if (award.issuer) {

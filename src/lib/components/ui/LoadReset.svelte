@@ -1,6 +1,7 @@
 <script lang="ts">
-	import { Moon, Sun } from 'lucide-svelte';
+	import { Moon, Sun, ChevronDown } from 'lucide-svelte';
 	import { resumeState } from '$lib/state/resume.svelte';
+	import { localeState, t } from '$lib/i18n/locale.svelte';
 
 	const THEME_KEY = 'cv-theme';
 	let isDark = $state(
@@ -14,17 +15,11 @@
 	}
 
 	function handleLoadSample() {
-		resumeState.openConfirm(
-			'Loading the sample data template will overwrite and erase all your current input. Do you want to continue?',
-			() => resumeState.loadSampleData(),
-		);
+		resumeState.openConfirm(t('loadSampleConfirm'), () => resumeState.loadSampleData());
 	}
 
 	function handleClear() {
-		resumeState.openConfirm(
-			'This action will clear all of your input data. Do you want to continue?',
-			() => resumeState.resetResume(),
-		);
+		resumeState.openConfirm(t('clearConfirm'), () => resumeState.resetResume());
 	}
 </script>
 
@@ -32,8 +27,8 @@
 	<button
 		class="btn btn-outline"
 		onclick={toggleTheme}
-		aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-		title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+		aria-label={isDark ? t('themeToggleLight') : t('themeToggleDark')}
+		title={isDark ? t('themeToggleLight') : t('themeToggleDark')}
 	>
 		{#if isDark}
 			<Sun size={16} />
@@ -42,17 +37,36 @@
 		{/if}
 	</button>
 
+	<div class="relative">
+		<select
+			class="form-input w-auto! cursor-pointer appearance-none pr-8"
+			aria-label={t('langAria')}
+			value={localeState.locale}
+			onchange={(e) => {
+				localeState.setLocale(e.currentTarget.value as 'en' | 'es');
+				window.location.reload();
+				}}
+		>
+			<option value="en">{t('langEnglish')}</option>
+			<option value="es">{t('langSpanish')}</option>
+		</select>
+		<ChevronDown
+			size={16}
+			class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-ink-soft"
+		/>
+	</div>
+
 	<button
 		class="btn btn-outline"
 		onclick={handleLoadSample}
 	>
-		Load Sample
+		{t('loadSample')}
 	</button>
 
 	<button
 		class="btn btn-danger"
 		onclick={handleClear}
 	>
-		Clear
+		{t('clear')}
 	</button>
 </div>

@@ -4,6 +4,7 @@
 	import CardItem from '../ui/CardItem.svelte';
 	import CardItemHeader from '../ui/CardItemHeader.svelte';
 	import AddButton from '../ui/AddButton.svelte';
+	import { t } from '$lib/i18n/locale.svelte';
 
 	function handleAdd() {
 		resumeState.addSkill({ id: generateId(), category: '', items: '' });
@@ -26,13 +27,13 @@
 
 <div class="space-y-6">
 	<p class="text-sm text-ink-faint">
-		List your skills by category. Common categories include Technical Skills, Languages, and Interests.
+		{t('skillsHint')}
 	</p>
 
 	{#each resumeState.resumeData.skills as skill, index (skill.id)}
 		<CardItem>
 			<CardItemHeader
-				title="Category"
+				title={t('skillCategory')}
 				index={index}
 				itemsCount={resumeState.resumeData.skills.length}
 				onmoveup={() => resumeState.moveItem('skills', skill.id, -1)}
@@ -42,7 +43,7 @@
 
 			<div class="space-y-4">
 				<div>
-					<label class="form-label">Category Name</label>
+					<label class="form-label">{t('skillCategoryName')}</label>
 					<input
 						type="text"
 						class="form-input"
@@ -53,7 +54,7 @@
 				</div>
 
 				<div>
-					<label class="form-label">Skills (comma-separated)</label>
+					<label class="form-label">{t('skillItems')}</label>
 					<input
 						type="text"
 						class="form-input"
@@ -66,5 +67,5 @@
 		</CardItem>
 	{/each}
 
-	<AddButton label="Add Skill Category" onclick={handleAdd} />
+	<AddButton label={t('skillAdd')} onclick={handleAdd} />
 </div>

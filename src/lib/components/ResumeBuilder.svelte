@@ -2,6 +2,7 @@
 	import { resumeState } from '$lib/state/resume.svelte';
 	import { exportToPdf } from '$lib/export/exportPdf';
 	import { exportToDocx } from '$lib/export/exportDocx';
+	import { t } from '$lib/i18n/locale.svelte';
 	import { Plus, Minus } from 'lucide-svelte';
 	import TabsIndicator from './TabsIndicator.svelte';
 	import ResumePreview from './resume/ResumePreview.svelte';
@@ -14,12 +15,12 @@
 	import AwardsForm from './forms/AwardsForm.svelte';
 
 	const tabs = [
-		{ id: 1, name: 'Personal Information', shortName: 'Personal' },
-		{ id: 2, name: 'Education', shortName: 'Education' },
-		{ id: 3, name: 'Work Experience', shortName: 'Experience' },
-		{ id: 4, name: 'Leadership & Activities', shortName: 'Activities' },
-		{ id: 5, name: 'Skills', shortName: 'Skills' },
-		{ id: 6, name: 'Awards & Honors', shortName: 'Awards' },
+		{ id: 1, name: t('tabPersonalName'), shortName: t('tabPersonalShort') },
+		{ id: 2, name: t('tabEducationName'), shortName: t('tabEducationShort') },
+		{ id: 3, name: t('tabExperienceName'), shortName: t('tabExperienceShort') },
+		{ id: 4, name: t('tabActivitiesName'), shortName: t('tabActivitiesShort') },
+		{ id: 5, name: t('tabSkillsName'), shortName: t('tabSkillsShort') },
+		{ id: 6, name: t('tabAwardsName'), shortName: t('tabAwardsShort') },
 	];
 
 	let currentTab = $state(1);
@@ -100,7 +101,7 @@
 						></div>
 					</div>
 					<p class="mt-1.5 text-xs text-ink-faint {readiness === 6 ? 'text-teal' : ''}">
-						{readiness === 6 ? 'Ready to export' : `${readiness} of 6 sections ready`}
+						{readiness === 6 ? t('readyToExport') : t('sectionsReady', { n: readiness })}
 					</p>
 				</div>
 
@@ -130,7 +131,7 @@
 						onclick={handlePrevious}
 						disabled={currentTab === 1}
 					>
-						Previous
+						{t('previous')}
 					</button>
 				{/if}
 
@@ -140,7 +141,7 @@
 						onclick={handleNext}
 						disabled={currentTab === tabs.length}
 					>
-						Next
+						{t('next')}
 					</button>
 				{/if}
 			</div>
@@ -149,13 +150,13 @@
 		<div class="no-print">
 			<div class="sticky top-26">
 				<div class="flex items-center justify-between mb-4">
-					<h3 class="font-bold text-ink-soft text-xl">Preview</h3>
+					<h3 class="font-bold text-ink-soft text-xl">{t('previewTitle')}</h3>
 					<div class="flex items-center gap-4">
 						<div class="flex items-center gap-2">
 							<button
 								onclick={() => (previewScale = Math.max(0.3, previewScale - 0.1))}
 								class="icon-btn border border-line"
-								aria-label="Zoom out"
+								aria-label={t('zoomOut')}
 							>
 								<Minus size={16} />
 							</button>
@@ -165,7 +166,7 @@
 							<button
 								onclick={() => (previewScale = Math.min(1, previewScale + 0.1))}
 								class="icon-btn border border-line"
-								aria-label="Zoom in"
+								aria-label={t('zoomIn')}
 							>
 								<Plus size={16} />
 							</button>
@@ -190,10 +191,10 @@
 								<span class="text-navy-foreground">
 									<CircularLoader size={16} />
 								</span>
-								Exporting...
+								{t('exporting')}
 							</span>
 						{:else}
-							Download PDF
+							{t('downloadPdf')}
 						{/if}
 					</button>
 
@@ -207,10 +208,10 @@
 								<span class="text-navy-foreground">
 									<CircularLoader size={16} />
 								</span>
-								Exporting...
+								{t('exporting')}
 							</span>
 						{:else}
-							Download DOCX
+							{t('downloadDocx')}
 						{/if}
 					</button>
 				</div>

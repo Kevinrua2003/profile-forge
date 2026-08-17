@@ -8,6 +8,8 @@
 		<script>
 			const theme = localStorage.getItem('cv-theme') ?? 'dark';
 			if (theme === 'dark') document.documentElement.classList.add('dark');
+			const lang = localStorage.getItem('cv-lang') ?? (navigator.language.startsWith('es') ? 'es' : 'en');
+			document.documentElement.lang = lang;
 		</script>
 		%sveltekit.head%
 	</head>

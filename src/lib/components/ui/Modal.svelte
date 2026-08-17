@@ -2,6 +2,7 @@
 	import { X } from 'lucide-svelte';
 	import { fade, scale } from 'svelte/transition';
 	import CustomTooltip from './CustomTooltip.svelte';
+	import { t } from '$lib/i18n/locale.svelte';
 
 	let {
 		isOpen,
@@ -37,14 +38,14 @@
 			out:scale={{ duration: 120, start: 0.95 }}
 		>
 			<div class="absolute top-2 right-2">
-				<CustomTooltip label="Close" position="bottom">
+				<CustomTooltip label={t('modalClose')} position="bottom">
 					{#snippet trigger(setVisible)}
 						<button
 							type="button"
 							onclick={onClose}
 							onfocus={() => setVisible(true)}
 							onblur={() => setVisible(false)}
-							aria-label="Close"
+							aria-label={t('modalClose')}
 							class="hidden md:flex p-2 text-ink-soft hover:text-ink cursor-pointer"
 						>
 							<X size={20} />
@@ -54,7 +55,7 @@
 			</div>
 
 			<div>
-				<h2 class="text-lg font-semibold text-ink">Confirm Action</h2>
+				<h2 class="text-lg font-semibold text-ink">{t('confirmAction')}</h2>
 
 				<p class="mt-2 text-sm text-ink-soft">{message}</p>
 
@@ -64,7 +65,7 @@
 						onclick={onClose}
 						class="btn btn-outline"
 					>
-						Cancel
+						{t('modalCancel')}
 					</button>
 
 					<button
@@ -72,7 +73,7 @@
 						onclick={onConfirm}
 						class="btn btn-danger-solid"
 					>
-						Confirm
+						{t('modalConfirm')}
 					</button>
 				</div>
 			</div>
