@@ -143,7 +143,7 @@ export const buildPortfolioBody = (data: ResumeData): string => {
 	${experienceSection(data)}
 	${educationSection(data)}
 	${awardsSection(data)}
-	<footer class="footer">Built with the CV Builder &copy; ${new Date().getFullYear()} ${escHtml(personalInfo.fullName)}</footer>`;
+	<footer class="footer">Built with ProfileForge &copy; ${new Date().getFullYear()} ${escHtml(personalInfo.fullName)}</footer>`;
 };
 
 export const buildPortfolioHtml = (data: ResumeData): string => {

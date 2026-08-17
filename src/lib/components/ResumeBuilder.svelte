@@ -224,7 +224,7 @@
 					{/each}
 				</div>
 
-				<div class="border border-line bg-mist overflow-auto rounded-lg max-h-[calc(100vh-370px)] md:max-h-[calc(100vh-280px)]">
+				<div class="border border-line bg-mist overflow-y-auto overflow-x-clip rounded-lg max-h-[calc(100vh-370px)] md:max-h-[calc(100vh-280px)]">
 					<div style={`transform: scale(${previewScale}); transform-origin: top left; width: ${100 / previewScale}%`}>
 						{#if currentResource === 'cv'}
 							<ResumePreview />

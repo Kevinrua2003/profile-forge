@@ -68,7 +68,7 @@ ${buildPortfolioBody(data)}
 
 	const readmeMd = `# Portfolio
 
-Personal portfolio site generated with the [CV Builder](https://github.com/).
+Personal portfolio site generated with [ProfileForge](https://github.com/).
 
 ## Run
 

@@ -5,7 +5,7 @@
 	import '@fontsource/poppins/700.css';
 	import './layout.css';
 
-	import { FileText } from 'lucide-svelte';
+	import { Layers } from 'lucide-svelte';
 
 	import Modal from '$lib/components/ui/Modal.svelte';
 	import LoadReset from '$lib/components/ui/LoadReset.svelte';
@@ -46,11 +46,11 @@
 		<div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
 			<div class="flex items-center gap-3">
 				<div class="flex items-center justify-center size-10 rounded-lg bg-seafoam">
-					<FileText size={20} class="text-teal" />
+					<Layers size={20} class="text-teal" />
 				</div>
 				<div class="space-y-0.5">
 					<h1 class="text-lg md:text-2xl font-semibold tracking-tight text-ink leading-none">
-						CV Builder
+						{t('appName')}
 					</h1>
 				</div>
 			</div>

@@ -1,7 +1,9 @@
 export const messages = {
 	en: {
-		metaTitle: 'CV Builder',
-		metaDescription: 'Create a professional resume quickly and easily with the CV Builder.',
+		appName: 'ProfileForge',
+		metaTitle: 'ProfileForge',
+		metaDescription:
+			'Generate a professional CV, a GitHub profile README and a personal portfolio website from a single source of data.',
 		themeToggleLight: 'Switch to light mode',
 		themeToggleDark: 'Switch to dark mode',
 		langEnglish: 'English',
@@ -119,8 +121,10 @@ export const messages = {
 		present: 'Present',
 	},
 	es: {
-		metaTitle: 'CV Builder',
-		metaDescription: 'Crea un currículum profesional de forma rápida y sencilla con CV Builder.',
+		appName: 'ProfileForge',
+		metaTitle: 'ProfileForge',
+		metaDescription:
+			'Genera un CV profesional, un README de perfil de GitHub y un sitio web de portafolio a partir de una sola fuente de datos.',
 		themeToggleLight: 'Cambiar a modo claro',
 		themeToggleDark: 'Cambiar a modo oscuro',
 		langEnglish: 'Inglés',
