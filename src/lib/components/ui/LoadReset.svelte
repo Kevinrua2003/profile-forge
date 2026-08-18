@@ -4,14 +4,14 @@
 	import { localeState, t } from '$lib/i18n/locale.svelte';
 
 	const THEME_KEY = 'cv-theme';
-	let isDark = $state(
-		typeof document !== 'undefined' && document.documentElement.classList.contains('dark'),
+	let isLight = $state(
+		typeof document !== 'undefined' && document.documentElement.classList.contains('light'),
 	);
 
 	function toggleTheme() {
-		isDark = !isDark;
-		document.documentElement.classList.toggle('dark', isDark);
-		localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+		isLight = !isLight;
+		document.documentElement.classList.toggle('light', isLight);
+		localStorage.setItem(THEME_KEY, isLight ? 'light' : 'dark');
 	}
 
 	function handleLoadSample() {
@@ -27,13 +27,13 @@
 	<button
 		class="btn btn-outline"
 		onclick={toggleTheme}
-		aria-label={isDark ? t('themeToggleLight') : t('themeToggleDark')}
-		title={isDark ? t('themeToggleLight') : t('themeToggleDark')}
+		aria-label={isLight ? t('themeToggleDark') : t('themeToggleLight')}
+		title={isLight ? t('themeToggleDark') : t('themeToggleLight')}
 	>
-		{#if isDark}
-			<Sun size={16} />
-		{:else}
+		{#if isLight}
 			<Moon size={16} />
+		{:else}
+			<Sun size={16} />
 		{/if}
 	</button>
 

@@ -12,6 +12,7 @@
 	import ReadmePreview from './readme/ReadmePreview.svelte';
 	import PortfolioPreview from './portfolio/PortfolioPreview.svelte';
 	import CircularLoader from './ui/CircularLoader.svelte';
+	import LoadReset from './ui/LoadReset.svelte';
 	import PersonalInfoForm from './forms/PersonalInfoForm.svelte';
 	import EducationForm from './forms/EducationForm.svelte';
 	import ExperienceForm from './forms/ExperienceForm.svelte';
@@ -51,6 +52,10 @@
 	);
 
 	const activeTabName = $derived(tabs.find((s) => s.id === currentTab)?.name);
+
+	const exportCommand = $derived(
+		`profileforge export --format ${currentResource === 'cv' ? 'pdf' : currentResource === 'readme' ? 'readme' : 'portfolio'}`,
+	);
 
 	const readiness = $derived.by(() => {
 		const { personalInfo, education, experience, projects, skills, awards } =
@@ -120,31 +125,37 @@
 	}
 </script>
 
-<div class="max-w-7xl mx-auto px-4 py-6">
-	<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-		<div class="no-print md:border border-line rounded-xl bg-paper shadow-sm">
+<div class="max-w-7xl mx-auto px-4 py-5">
+	<div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+		<div class="no-print">
 			<TabsIndicator
 				tabs={tabs}
 				currentTab={currentTab}
 				onTabClick={(tab) => (currentTab = tab)}
 			/>
 
-			<div class="mt-5 md:px-6">
-				<div class="m-3">
-					<div class="h-1.5 rounded-full bg-mist overflow-hidden">
-						<div
-							class="h-full rounded-full bg-teal transition-all"
-							style:width={`${(readiness / 6) * 100}%`}
-						></div>
+			<div class="border border-line border-t-0 bg-paper rounded-b-lg p-5 md:p-6">
+				<div class="flex items-center justify-between mb-5">
+					<div class="flex items-center gap-2">
+						<span class="text-[10px] font-bold text-teal tracking-widest tabular-nums">
+							SECTION {String(currentTab).padStart(2, '0')} OF 06
+						</span>
 					</div>
-					<p class="mt-1.5 text-xs text-ink-faint {readiness === 6 ? 'text-teal' : ''}">
+					<span class="text-xs tabular-nums font-medium {readiness === 6 ? 'text-teal' : 'text-ink-faint'}">
 						{readiness === 6 ? t('readyToExport') : t('sectionsReady', { n: readiness })}
-					</p>
+					</span>
 				</div>
 
-				<h2 class="text-lg font-semibold m-2">{activeTabName}</h2>
+				<div class="h-1.5 rounded-full bg-mist overflow-hidden mb-6">
+					<div
+						class="h-full rounded-full bg-teal transition-all"
+						style:width={`${(readiness / 6) * 100}%`}
+					></div>
+				</div>
 
-				<div class="m-2">
+				<h2 class="text-xl font-semibold mb-5">{activeTabName}</h2>
+
+				<div>
 					{#if currentTab === 1}
 						<PersonalInfoForm />
 					{:else if currentTab === 2}
@@ -159,72 +170,72 @@
 						<AwardsForm />
 					{/if}
 				</div>
-			</div>
 
-			<div class={`flex m-2 md:px-6 pb-2 ${currentTab === 1 ? 'justify-end' : 'justify-between'}`}>
-				{#if currentTab !== 1}
-					<button
-						class="btn btn-outline"
-						onclick={handlePrevious}
-						disabled={currentTab === 1}
-					>
-						{t('previous')}
-					</button>
-				{/if}
+				<div class={`flex mt-8 ${currentTab === 1 ? 'justify-end' : 'justify-between'}`}>
+					{#if currentTab !== 1}
+						<button
+							class="btn btn-outline"
+							onclick={handlePrevious}
+							disabled={currentTab === 1}
+						>
+							{t('previous')}
+						</button>
+					{/if}
 
-				{#if currentTab !== tabs.length}
-					<button
-						class="btn btn-primary"
-						onclick={handleNext}
-						disabled={currentTab === tabs.length}
-					>
-						{t('next')}
-					</button>
-				{/if}
+					{#if currentTab !== tabs.length}
+						<button
+							class="btn btn-primary"
+							onclick={handleNext}
+							disabled={currentTab === tabs.length}
+						>
+							{t('next')}
+						</button>
+					{/if}
+				</div>
 			</div>
 		</div>
 
 		<div class="no-print">
-			<div class="sticky top-26">
-				<div class="flex items-center justify-between mb-4">
-					<h3 class="font-bold text-ink-soft text-xl">{t('previewTitle')}</h3>
-					<div class="flex items-center gap-4">
-						<div class="flex items-center gap-2">
-							<button
-								onclick={() => (previewScale = Math.max(0.3, previewScale - 0.1))}
-								class="icon-btn border border-line"
-								aria-label={t('zoomOut')}
-							>
-								<Minus size={16} />
-							</button>
-							<span class="text-sm tabular-nums font-medium text-ink-soft w-12 text-center">
-								{Math.round(previewScale * 100)}%
-							</span>
-							<button
-								onclick={() => (previewScale = Math.min(1, previewScale + 0.1))}
-								class="icon-btn border border-line"
-								aria-label={t('zoomIn')}
-							>
-								<Plus size={16} />
-							</button>
-						</div>
+			<div class="sticky top-20">
+				<div class="flex items-center justify-between mb-3">
+					<h3 class="text-xs font-bold tracking-widest text-ink-faint uppercase">
+						{t('previewTitle')}
+					</h3>
+					<div class="flex items-center gap-2">
+						<button
+							onclick={() => (previewScale = Math.max(0.3, previewScale - 0.1))}
+							class="icon-btn border border-line"
+							aria-label={t('zoomOut')}
+						>
+							<Minus size={16} />
+						</button>
+						<span class="text-sm tabular-nums font-medium text-ink-soft w-12 text-center">
+							{Math.round(previewScale * 100)}%
+						</span>
+						<button
+							onclick={() => (previewScale = Math.min(1, previewScale + 0.1))}
+							class="icon-btn border border-line"
+							aria-label={t('zoomIn')}
+						>
+							<Plus size={16} />
+						</button>
 					</div>
 				</div>
 
-				<div class="flex gap-2 mb-4 bg-mist p-1 rounded-lg" role="tablist" aria-label={t('resourceType')}>
+				<div class="flex gap-1 mb-3 bg-mist p-1 rounded-lg w-fit max-w-full" role="tablist" aria-label={t('resourceType')}>
 					{#each resourceTypes as type (type.id)}
 						<button
 							role="tab"
 							aria-selected={currentResource === type.id}
 							onclick={() => (currentResource = type.id)}
-							class={`flex-1 rounded-md px-3 py-1.5 text-sm font-semibold transition-colors cursor-pointer ${currentResource === type.id ? 'bg-paper shadow-sm text-ink' : 'text-ink-faint hover:text-ink'}`}
+							class={`flex-1 whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-semibold transition-colors cursor-pointer ${currentResource === type.id ? 'bg-paper shadow-sm text-ink' : 'text-ink-faint hover:text-ink'}`}
 						>
 							{type.label}
 						</button>
 					{/each}
 				</div>
 
-				<div class="border border-line bg-mist overflow-y-auto overflow-x-clip rounded-lg max-h-[calc(100vh-370px)] md:max-h-[calc(100vh-280px)]">
+				<div class="border border-line bg-mist/70 overflow-y-auto overflow-x-clip rounded-lg max-h-[calc(100vh-430px)] md:max-h-[calc(100vh-330px)]">
 					<div style={`transform: scale(${previewScale}); transform-origin: top left; width: ${100 / previewScale}%`}>
 						{#if currentResource === 'cv'}
 							<ResumePreview />
@@ -291,6 +302,14 @@
 					{/if}
 				</div>
 			</div>
+		</div>
+	</div>
+
+	<div class="no-print mt-5 border border-line rounded-lg bg-paper/60 px-4 py-2.5 flex flex-wrap items-center gap-x-4 gap-y-2">
+		<span class="text-teal font-semibold">$</span>
+		<span class="text-xs font-mono text-ink-soft">{exportCommand}</span>
+		<div class="ml-auto">
+			<LoadReset />
 		</div>
 	</div>
 </div>

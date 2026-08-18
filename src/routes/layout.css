@@ -3,43 +3,43 @@
 @plugin '@tailwindcss/typography';
 
 @theme {
-	--color-canvas: #eef2f7; 
-	--color-paper: #ffffff; 
-	--color-ink: #1a2332;
-	--color-ink-soft: #475569; 
-	--color-ink-faint: #5f6f85;
-	--color-navy: #1e3a5f;
-	--color-navy-foreground: #f0f6ff;
-	--color-teal: #2563eb; 
-	--color-seafoam: #dbeafe;
-	--color-mist: #e8eef6;
-	--color-line: #d4dce8;
-	--color-input: #172030; 
-	--color-ring: #2563eb;
-	--color-destructive: #b91c1c;
-	--color-destructive-foreground: #ffffff;
-	--color-accent: #dbeafe;
-	--color-accent-foreground: #1e3a5f;
+	--color-canvas: #0b0f14;
+	--color-paper: #131a22;
+	--color-ink: #d5dde5;
+	--color-ink-soft: #8b98a4;
+	--color-ink-faint: #5c6b7a;
+	--color-navy: #2dd782;
+	--color-navy-foreground: #07130d;
+	--color-teal: #3ddc97;
+	--color-seafoam: #10241b;
+	--color-mist: #1a232e;
+	--color-line: #23303c;
+	--color-input: #0e141b;
+	--color-ring: #3ddc97;
+	--color-destructive: #e0554a;
+	--color-destructive-foreground: #180707;
+	--color-accent: #10241b;
+	--color-accent-foreground: #d5dde5;
 }
 
-html.dark {
-	--color-canvas: #0f1724;
-	--color-paper: #1a2332;
-	--color-ink: #e2e8f0;
-	--color-ink-soft: #94a3b8;
-	--color-ink-faint: #7f90a5;
-	--color-navy: #e0ecff;
-	--color-navy-foreground: #0f1724;
-	--color-teal: #60a5fa;
-	--color-seafoam: #1e2d4a;
-	--color-mist: #1e293b;
-	--color-line: #334155;
-	--color-input: #172030;
-	--color-ring: #60a5fa;
-	--color-destructive: #f87171;
-	--color-destructive-foreground: #0f1724;
-	--color-accent: #1e2d4a;
-	--color-accent-foreground: #e2e8f0;
+html.light {
+	--color-canvas: #eef1f4;
+	--color-paper: #ffffff;
+	--color-ink: #1a232e;
+	--color-ink-soft: #46535f;
+	--color-ink-faint: #6b7a88;
+	--color-navy: #0e9a5f;
+	--color-navy-foreground: #ffffff;
+	--color-teal: #0fa968;
+	--color-seafoam: #dcf3e7;
+	--color-mist: #e5ebf0;
+	--color-line: #cfd8df;
+	--color-input: #f6f8f9;
+	--color-ring: #0fa968;
+	--color-destructive: #b4232d;
+	--color-destructive-foreground: #ffffff;
+	--color-accent: #dcf3e7;
+	--color-accent-foreground: #12322a;
 }
 
 :root {
@@ -89,7 +89,7 @@ html.dark {
 @layer components {
 	.resume-page {
 		@apply bg-white shadow-lg mx-auto text-black;
-		width: 8.5in;
+		width: 100%;
 		min-height: 11in;
 		padding: 0.75in;
 		font-family: var(--font-resume-body);
@@ -136,7 +136,6 @@ html.dark {
 		@apply p-5 border border-line bg-paper rounded-xl shadow-sm transition-all hover:border-teal/40;
 	}
 
-	
 	.form-label {
 		@apply block text-sm font-medium text-ink;
 	}
@@ -144,7 +143,6 @@ html.dark {
 	.form-input {
 		@apply w-full text-base bg-input border border-line text-ink rounded-lg px-3.5 py-2.5 transition-colors;
 		@apply placeholder:text-ink-faint/70;
-		@apply text-black;
 		@apply focus:ring-2 focus:ring-ring/60 focus:border-teal/50;
 		@apply focus:outline-hidden;
 		@apply disabled:opacity-60;
@@ -158,7 +156,7 @@ html.dark {
 	}
 
 	.btn-primary {
-		@apply bg-navy text-navy-foreground hover:bg-navy/90;
+		@apply bg-navy text-navy-foreground hover:bg-navy/85;
 	}
 
 	.btn-outline {
