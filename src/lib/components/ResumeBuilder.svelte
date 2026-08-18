@@ -12,7 +12,6 @@
 	import ReadmePreview from './readme/ReadmePreview.svelte';
 	import PortfolioPreview from './portfolio/PortfolioPreview.svelte';
 	import CircularLoader from './ui/CircularLoader.svelte';
-	import LoadReset from './ui/LoadReset.svelte';
 	import PersonalInfoForm from './forms/PersonalInfoForm.svelte';
 	import EducationForm from './forms/EducationForm.svelte';
 	import ExperienceForm from './forms/ExperienceForm.svelte';
@@ -52,10 +51,6 @@
 	);
 
 	const activeTabName = $derived(tabs.find((s) => s.id === currentTab)?.name);
-
-	const exportCommand = $derived(
-		`profileforge export --format ${currentResource === 'cv' ? 'pdf' : currentResource === 'readme' ? 'readme' : 'portfolio'}`,
-	);
 
 	const readiness = $derived.by(() => {
 		const { personalInfo, education, experience, projects, skills, awards } =
@@ -146,14 +141,14 @@
 					</span>
 				</div>
 
-				<div class="h-1.5 rounded-full bg-mist overflow-hidden mb-6">
+				<div class="h-1.5 rounded-full bg-mist overflow-hidden mb-4">
 					<div
 						class="h-full rounded-full bg-teal transition-all"
 						style:width={`${(readiness / 6) * 100}%`}
 					></div>
 				</div>
 
-				<h2 class="text-xl font-semibold mb-5">{activeTabName}</h2>
+				<h2 class="text-xl font-semibold mb-4">{activeTabName}</h2>
 
 				<div>
 					{#if currentTab === 1}
@@ -171,7 +166,7 @@
 					{/if}
 				</div>
 
-				<div class={`flex mt-8 ${currentTab === 1 ? 'justify-end' : 'justify-between'}`}>
+				<div class={`flex mt-4 ${currentTab === 1 ? 'justify-end' : 'justify-between'}`}>
 					{#if currentTab !== 1}
 						<button
 							class="btn btn-outline"
@@ -302,14 +297,6 @@
 					{/if}
 				</div>
 			</div>
-		</div>
-	</div>
-
-	<div class="no-print mt-5 border border-line rounded-lg bg-paper/60 px-4 py-2.5 flex flex-wrap items-center gap-x-4 gap-y-2">
-		<span class="text-teal font-semibold">$</span>
-		<span class="text-xs font-mono text-ink-soft">{exportCommand}</span>
-		<div class="ml-auto">
-			<LoadReset />
 		</div>
 	</div>
 </div>

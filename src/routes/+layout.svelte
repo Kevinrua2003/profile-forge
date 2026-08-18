@@ -5,13 +5,17 @@
 	import '@fontsource/poppins/700.css';
 	import './layout.css';
 
-	import { Layers } from 'lucide-svelte';
+	import { Layers, SlidersHorizontal } from 'lucide-svelte';
 
 	import Modal from '$lib/components/ui/Modal.svelte';
+	import LoadReset from '$lib/components/ui/LoadReset.svelte';
 	import { resumeState } from '$lib/state/resume.svelte';
 	import { localeState, t } from '$lib/i18n/locale.svelte';
 
 	let { children } = $props();
+
+	let isSettingsOpen = $state(false);
+	let settingsRef = $state<HTMLDivElement | undefined>();
 
 	$effect(() => {
 		if (typeof localStorage !== 'undefined') {
@@ -23,7 +27,19 @@
 		const { lang } = document.documentElement;
 		if (lang !== localeState.locale) document.documentElement.lang = localeState.locale;
 	});
+
+	function handleClickOutside(event: MouseEvent) {
+		if (settingsRef && !settingsRef.contains(event.target as Node)) {
+			isSettingsOpen = false;
+		}
+	}
+
+	function handleKeydown(event: KeyboardEvent) {
+		if (event.key === 'Escape') isSettingsOpen = false;
+	}
 </script>
+
+<svelte:window onmousedown={handleClickOutside} onkeydown={handleKeydown} />
 
 <svelte:head>
 	<title>{t('metaTitle')}</title>
@@ -40,7 +56,7 @@
 
 <div style="--font-poppins: 'Poppins', sans-serif" class="font-sans">
 	<header
-		class="sticky w-full bg-paper/90 backdrop-blur supports-backdrop-filter:bg-paper/60 border-b border-line no-print"
+		class="sticky z-50 w-full bg-paper/90 backdrop-blur supports-backdrop-filter:bg-paper/60 border-b border-line no-print"
 	>
 		<div class="max-w-7xl mx-auto px-4 h-14 flex items-center justify-between">
 			<div class="flex items-center gap-3">
@@ -56,9 +72,28 @@
 					</h1>
 				</div>
 			</div>
-			<span class="hidden sm:block text-xs font-medium text-ink-faint tabular-nums">
-				<span class="text-teal">$</span> profileforge build
-			</span>
+			<div class="flex items-center gap-3">
+				<div class="hidden md:block">
+					<LoadReset />
+				</div>
+
+				<div bind:this={settingsRef} class="relative md:hidden">
+					<button
+						class="btn btn-outline px-2.5"
+						onclick={() => (isSettingsOpen = !isSettingsOpen)}
+						aria-label={t('settingsAria')}
+						aria-expanded={isSettingsOpen}
+					>
+						<SlidersHorizontal size={16} />
+					</button>
+
+					{#if isSettingsOpen}
+						<div class="absolute right-0 top-full mt-2 z-[60] rounded-xl bg-paper border border-line shadow-lg p-2">
+							<LoadReset />
+						</div>
+					{/if}
+				</div>
+			</div>
 		</div>
 	</header>
 
