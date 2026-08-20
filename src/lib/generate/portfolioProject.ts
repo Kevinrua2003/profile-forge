@@ -4,7 +4,7 @@ import type { Locale } from '$lib/i18n/messages';
 import { saveBlob } from '$lib/export/download';
 import { artifactStrings } from './i18n';
 import { esc } from './encode';
-import { buildPortfolioCss, buildPortfolioBody } from './portfolioSite';
+import { buildPortfolioBody } from './portfolioSite';
 
 const RESUME_TYPES = `export interface ResumeData {
 	personalInfo: {
@@ -67,6 +67,8 @@ export const downloadPortfolioZip = async (
 		devDependencies: {
 			typescript: '^5.9.0',
 			vite: '^7.0.0',
+			tailwindcss: '^4.3.0',
+			'@tailwindcss/vite': '^4.3.0',
 		},
 	};
 
@@ -84,9 +86,11 @@ export const downloadPortfolioZip = async (
 	};
 
 	const viteConfig = `import { defineConfig } from 'vite';
+import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
 	base: './',
+	plugins: [tailwindcss()],
 });
 `;
 
@@ -109,12 +113,23 @@ ${buildPortfolioBody(data, locale)}
 export const resumeData: ResumeData = ${JSON.stringify(data, null, 2)};
 `;
 
-	const mainTs = `import './style.css';
+	const mainTs = `import './index.css';
+`;
+
+	const viteEnvDts = `/// <reference types="vite/client" />
+
+declare module '*.css';
 `;
 
 	const typesTs = RESUME_TYPES;
 
-	const styleCss = buildPortfolioCss();
+	const indexCss = `@import "tailwindcss";
+
+html {
+	scroll-behavior: smooth;
+	-webkit-font-smoothing: antialiased;
+}
+`;
 
 	const readmeMd = `# Portfolio
 
@@ -141,7 +156,9 @@ thanks to \`base: './'\`.
 - Your data lives in \`src/data.ts\`, typed as \`ResumeData\` (see \`src/types.ts\`).
   Edit it and re-run \`npm run build\` to re-render.
 - The markup is pre-rendered in \`index.html\`; edit it directly if you like.
-- Styling lives in \`src/style.css\`.
+- Styles use [Tailwind CSS](https://tailwindcss.com) utility classes compiled via
+  the \`@tailwindcss/vite\` plugin; your \`@import "tailwindcss"\` lives in
+  \`src/index.css\`.
 - \`src/main.ts\` is the entry point for any custom JavaScript you want to add.
 `;
 
@@ -152,7 +169,8 @@ thanks to \`base: './'\`.
 	folder.file('src/types.ts', typesTs);
 	folder.file('src/data.ts', dataTs);
 	folder.file('src/main.ts', mainTs);
-	folder.file('src/style.css', styleCss);
+	folder.file('src/vite-env.d.ts', viteEnvDts);
+	folder.file('src/index.css', indexCss);
 	folder.file('README.md', readmeMd);
 
 	const blob = await zip.generateAsync({ type: 'blob' });

@@ -221,7 +221,7 @@ export const skillBadge = (raw: string, size = 16, opts?: { inline?: boolean }):
 		return `<span style="background-color:#f6f8fa;border:1px solid #d0d7de;color:#57606a;border-radius:8px;padding:2px;font-size:13px;font-weight:600;margin:2px">${esc(label)}</span>`;
 	}
 	const src = opts?.inline ? (entry.inline ?? entry.src) : entry.src;
-	return `<span style="padding:2px 8px;margin:2px;" title="${esc(label)}"><img src="${src}" alt="${esc(label)}" width="${size}" height="${size}" style="display:inline-block;vertical-align:middle" /></span>`;
+	return `<span style="padding:3px 8px;margin:2px;background-color:#f5f5f5;border-radius:9999px" title="${esc(label)}"><img src="${src}" alt="${esc(label)}" width="${size}" height="${size}" style="display:inline-block;vertical-align:middle" /></span>`;
 };
 
 export const groupSkills = (skills: Skill[]): { category: string; items: string[] }[] =>
