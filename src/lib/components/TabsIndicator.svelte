@@ -41,9 +41,6 @@
 				class="w-full flex items-center justify-between px-3 py-2.5"
 			>
 				<span class="flex items-center gap-2">
-					<span class="text-xs font-bold text-teal tabular-nums">
-						{String(activeTab.id).padStart(2, '0')}
-					</span>
 					<span class="font-semibold text-sm">{activeTab.name}</span>
 				</span>
 				{#if isOpen}
@@ -63,9 +60,6 @@
 							}}
 							class={`w-full flex items-center gap-2 px-3 py-2.5 text-left text-sm transition-colors rounded-md ${tab.id === currentTab ? 'bg-teal text-navy-foreground font-semibold' : 'hover:bg-mist text-ink-soft'}`}
 						>
-							<span class="text-xs font-bold tabular-nums {tab.id === currentTab ? 'text-ink' : 'text-ink-faint'}">
-								{String(tab.id).padStart(2, '0')}
-							</span>
 							{tab.name}
 						</button>
 					{/each}
@@ -92,11 +86,6 @@
 							: 'bg-mist/60 text-ink-faint hover:bg-mist hover:text-ink'
 					}`}
 				>
-					<span
-						class="text-[10px] font-bold tabular-nums ${tab.id === currentTab ? 'text-teal' : 'text-ink-faint/70'}"
-					>
-						{String(tab.id).padStart(2, '0')}
-					</span>
 					<span class="truncate">{tab.shortName}</span>
 					{#if tab.id === currentTab}
 						<span class="absolute left-0 right-0 -top-px h-[2px] bg-teal"></span>

@@ -8,7 +8,7 @@
 	import { Layers, SlidersHorizontal } from 'lucide-svelte';
 
 	import Modal from '$lib/components/ui/Modal.svelte';
-	import LoadReset from '$lib/components/ui/LoadReset.svelte';
+	import ThemeLocale from '$lib/components/ui/ThemeLocale.svelte';
 	import { resumeState } from '$lib/state/resume.svelte';
 	import { localeState, t } from '$lib/i18n/locale.svelte';
 
@@ -74,7 +74,7 @@
 			</div>
 			<div class="flex items-center gap-3">
 				<div class="hidden md:block">
-					<LoadReset />
+					<ThemeLocale />
 				</div>
 
 				<div bind:this={settingsRef} class="relative md:hidden">
@@ -89,7 +89,7 @@
 
 					{#if isSettingsOpen}
 						<div class="absolute right-0 top-full mt-2 z-[60] rounded-xl bg-paper border border-line shadow-lg p-2">
-							<LoadReset />
+							<ThemeLocale />
 						</div>
 					{/if}
 				</div>

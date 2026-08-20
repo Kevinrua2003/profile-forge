@@ -118,6 +118,14 @@
 		if (currentResource === 'readme') return handleExportReadme();
 		if (currentResource === 'portfolio') return handleExportPortfolio();
 	}
+
+	function handleLoadSample() {
+		resumeState.openConfirm(t('loadSampleConfirm'), () => resumeState.loadSampleData());
+	}
+
+	function handleClear() {
+		resumeState.openConfirm(t('clearConfirm'), () => resumeState.resetResume());
+	}
 </script>
 
 <div class="max-w-7xl mx-auto px-4 py-5">
@@ -192,28 +200,38 @@
 
 		<div class="no-print">
 			<div class="sticky top-20">
-				<div class="flex items-center justify-between mb-3">
+				<div class="flex items-center justify-between mb-3 gap-2 flex-wrap">
 					<h3 class="text-xs font-bold tracking-widest text-ink-faint uppercase">
 						{t('previewTitle')}
 					</h3>
-					<div class="flex items-center gap-2">
-						<button
+					<div class="flex w-full justify-between items-center gap-2 ml-auto">
+						<div class="flex items-center gap-2">
+							<button class="btn btn-outline px-2" onclick={handleLoadSample}>
+								{t('loadSample')}
+							</button>
+							<button class="btn btn-danger px-2" onclick={handleClear}>
+								{t('clear')}
+							</button>
+						</div>
+						<div class="flex items-center gap-2">
+							<button
 							onclick={() => (previewScale = Math.max(0.3, previewScale - 0.1))}
 							class="icon-btn border border-line"
 							aria-label={t('zoomOut')}
-						>
-							<Minus size={16} />
-						</button>
-						<span class="text-sm tabular-nums font-medium text-ink-soft w-12 text-center">
-							{Math.round(previewScale * 100)}%
-						</span>
-						<button
-							onclick={() => (previewScale = Math.min(1, previewScale + 0.1))}
-							class="icon-btn border border-line"
-							aria-label={t('zoomIn')}
-						>
-							<Plus size={16} />
-						</button>
+							>
+								<Minus size={16} />
+							</button>
+							<span class="text-sm tabular-nums font-medium text-ink-soft w-12 text-center">
+								{Math.round(previewScale * 100)}%
+							</span>
+							<button
+								onclick={() => (previewScale = Math.min(1, previewScale + 0.1))}
+								class="icon-btn border border-line"
+								aria-label={t('zoomIn')}
+							>
+								<Plus size={16} />
+							</button>
+						</div>
 					</div>
 				</div>
 

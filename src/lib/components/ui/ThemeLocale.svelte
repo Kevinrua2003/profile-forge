@@ -1,6 +1,5 @@
 <script lang="ts">
-	import { Moon, Sun, ChevronDown } from 'lucide-svelte';
-	import { resumeState } from '$lib/state/resume.svelte';
+	import { Moon, Sun, Globe, ChevronDown } from 'lucide-svelte';
 	import { localeState, t } from '$lib/i18n/locale.svelte';
 
 	const THEME_KEY = 'cv-theme';
@@ -12,14 +11,6 @@
 		isLight = !isLight;
 		document.documentElement.classList.toggle('light', isLight);
 		localStorage.setItem(THEME_KEY, isLight ? 'light' : 'dark');
-	}
-
-	function handleLoadSample() {
-		resumeState.openConfirm(t('loadSampleConfirm'), () => resumeState.loadSampleData());
-	}
-
-	function handleClear() {
-		resumeState.openConfirm(t('clearConfirm'), () => resumeState.resetResume());
 	}
 </script>
 
@@ -38,34 +29,24 @@
 	</button>
 
 	<div class="relative">
+		<Globe
+			size={14}
+			class="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-ink-soft"
+		/>
 		<select
-			class="btn-outline rounded w-auto! cursor-pointer appearance-none bg-none px-2 pr-8"
+			class="btn-outline rounded w-auto! cursor-pointer appearance-none bg-none pl-8 pr-7 py-1.5 uppercase font-semibold"
 			aria-label={t('langAria')}
 			value={localeState.locale}
 			onchange={(e) => {
 				localeState.setLocale(e.currentTarget.value as 'en' | 'es');
-				}}
+			}}
 		>
-			<option value="en">{t('langEnglish')}</option>
-			<option value="es">{t('langSpanish')}</option>
+			<option value="en">EN</option>
+			<option value="es">ES</option>
 		</select>
 		<ChevronDown
 			size={16}
-			class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-ink-soft"
+			class="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-ink-soft"
 		/>
 	</div>
-
-	<button
-		class="btn btn-outline px-2"
-		onclick={handleLoadSample}
-	>
-		{t('loadSample')}
-	</button>
-
-	<button
-		class="btn btn-danger px-2"
-		onclick={handleClear}
-	>
-		{t('clear')}
-	</button>
 </div>
