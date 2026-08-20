@@ -1,19 +1,22 @@
 <script lang="ts">
 	import { resumeState } from '$lib/state/resume.svelte';
-	import { buildPortfolioBody, buildPortfolioCss } from '$lib/generate/portfolioSite';
+	import { buildPortfolioHtml } from '$lib/generate/portfolioSite';
 	import { t, localeState } from '$lib/i18n/locale.svelte';
 
 	const hasContent = $derived(
 		resumeState.resumeData.personalInfo.fullName.trim() !== '',
 	);
+
+	const srcdoc = $derived(buildPortfolioHtml(resumeState.resumeData, localeState.locale));
 </script>
 
 {#if hasContent}
-	<style>
-		{@html buildPortfolioCss()}
-	</style>
 	<div class="portfolio-preview" id="portfolio-preview">
-		{@html buildPortfolioBody(resumeState.resumeData, localeState.locale)}
+		<iframe
+			class="block w-full h-[1200px] bg-white"
+			title="Portfolio preview"
+			srcDoc={srcdoc}
+		></iframe>
 	</div>
 {:else}
 	<div class="text-center text-foreground/60 py-20">
