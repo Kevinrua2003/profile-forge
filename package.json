@@ -1,6 +1,8 @@
 {
 	"name": "profile-forge",
 	"version": "0.0.1",
+	"license": "MIT",
+	"description": "Static web app that generates a CV (PDF/DOCX), a GitHub profile README, and a portfolio project from a single source of data.",
 	"scripts": {
 		"dev": "vite dev",
 		"build": "vite build && npm run prepack",

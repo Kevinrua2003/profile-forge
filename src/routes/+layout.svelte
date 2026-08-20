@@ -5,7 +5,7 @@
 	import '@fontsource/poppins/700.css';
 	import './layout.css';
 
-	import { Layers, SlidersHorizontal } from 'lucide-svelte';
+	import { FileIcon, SlidersHorizontal } from 'lucide-svelte';
 
 	import Modal from '$lib/components/ui/Modal.svelte';
 	import ThemeLocale from '$lib/components/ui/ThemeLocale.svelte';
@@ -52,6 +52,11 @@
 		property="og:description"
 		content={t('metaDescription')}
 	/>
+	<meta property="og:type" content="website" />
+	<meta property="og:locale" content={localeState.locale === 'es' ? 'es_ES' : 'en_US'} />
+	<meta property="og:image" content="/favicon.svg" />
+	<meta name="theme-color" content="#0b0f14" />
+	<meta name="theme-color" media="(prefers-color-scheme: light)" content="#eef1f4" />
 </svelte:head>
 
 <div style="--font-poppins: 'Poppins', sans-serif" class="font-sans">
@@ -59,7 +64,7 @@
 		<div class="max-w-7xl mx-auto px-4 h-14 flex items-center justify-between">
 			<div class="flex items-center gap-3">
 				<div class="flex items-center gap-2">
-					<Layers size={18} class="text-teal" />
+					<FileIcon size={18} class="text-teal" />
 					<h1 class="text-base md:text-xl font-semibold tracking-tight text-ink leading-none">
 						{t('appName')}
 					</h1>

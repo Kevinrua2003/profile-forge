@@ -1,65 +1,68 @@
-# Svelte library
+# ProfileForge
 
-Everything you need to build a Svelte library, powered by [`sv`](https://npmjs.com/package/sv).
+Build your professional profile once, export it everywhere. ProfileForge is a
+static, client-side web app that generates three artifacts from a single source
+of data:
 
-Read more about creating a library [in the docs](https://svelte.dev/docs/kit/packaging).
+- **PDF / DOCX CV** — a printable resume with a clean editorial layout.
+- **GitHub profile README** — styled for rendering directly on your GitHub profile.
+- **Portfolio project (.zip)** — a real Vite + TypeScript + Tailwind project you can
+  unzip, customize, and deploy.
 
-## Creating a project
+Works fully offline in the browser: all processing happens client-side, data is
+stored in `localStorage`, and nothing is uploaded anywhere.
 
-If you're seeing this, you've probably already done this step. Congrats!
+## Features
 
-```sh
-# create a new project in the current directory
-npx sv create
+- **One source of truth** — fill in personal info, education, experience, projects,
+  skills, and awards once; every export is derived from the same data.
+- **Live previews** — switch between CV, README, and portfolio previews with zoom controls.
+- **i18n** — English and Spanish for both the app and every generated artifact.
+- **Dark / light themes** — two built-in palettes with no flash of wrong theme on load.
+- **Deterministic styling** — inline skill icons (simple-icons / devicon) and a
+  hash-based palette so generated artifacts render standalone on GitHub and the web.
 
-# create a new project in my-app
-npx sv create my-app
-```
-
-To recreate this project with the same configuration:
-
-```sh
-# recreate this project
-pnpm dlx sv@0.17.0 create --template library --types ts --add tailwindcss="plugins:forms,typography" sveltekit-adapter="adapter:static" --install pnpm cv-builder
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+## Getting started
 
 ```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
+pnpm install
+pnpm dev
 ```
 
-Everything inside `src/lib` is part of your library, everything inside `src/routes` can be used as a showcase or preview app.
+Then open the printed local URL.
 
-## Building
+## Scripts
 
-To build your library:
+| Script              | Description                                  |
+| ------------------- | -------------------------------------------- |
+| `pnpm dev`          | Start the development server                 |
+| `pnpm build`        | Build the static site into `build/`          |
+| `pnpm preview`      | Preview the production build locally         |
+| `pnpm check`        | Run `svelte-check` type checking             |
+| `pnpm pack`         | Package the dist as an npm tarball           |
 
-```sh
-npm pack
+## Tech stack
+
+- [SvelteKit](https://kit.svelte.dev) (Svelte 5 runes) with `adapter-static`
+- [Tailwind CSS](https://tailwindcss.com) v4
+- [docx](https://docx.js.org), [jsPDF](https://github.com/parallax/jsPDF), and
+  [html2canvas-pro](https://github.com/niklasvh/html2canvas-pro) for exports
+- [JSZip](https://stuk.github.io/jszip/) for the portfolio project package
+
+## Project structure
+
+```
+src/lib/
+  components/   UI: ResumeBuilder shell, forms, previews, ui primitives
+  data/         Sample resume data
+  export/       Download helpers, PDF and DOCX generation
+  generate/     Artifact builders (README, portfolio site, portfolio zip)
+  i18n/         Locale detection and message catalogs
+  state/        Svelte runes state (resume data, localStorage persistence)
+  types/        ResumeData model
+  routes/       Static SvelteKit shell
 ```
 
-To create a production version of your showcase app:
+## License
 
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
-
-## Publishing
-
-Go into the `package.json` and give your package the desired name through the `"name"` option. Also consider adding a `"license"` field and point it to a `LICENSE` file which you can create from a template (one popular option is the [MIT license](https://opensource.org/license/mit/)).
-
-To publish your library to [npm](https://www.npmjs.com):
-
-```sh
-npm publish
-```
+[MIT](LICENSE)
