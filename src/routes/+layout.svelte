@@ -55,16 +55,9 @@
 </svelte:head>
 
 <div style="--font-poppins: 'Poppins', sans-serif" class="font-sans">
-	<header
-		class="sticky z-50 w-full bg-paper/90 backdrop-blur supports-backdrop-filter:bg-paper/60 border-b border-line no-print"
-	>
+	<main class="h-full bg-canvas">
 		<div class="max-w-7xl mx-auto px-4 h-14 flex items-center justify-between">
 			<div class="flex items-center gap-3">
-				<span class="flex items-center gap-1.5" aria-hidden="true">
-					<span class="size-2.5 rounded-full bg-destructive/80"></span>
-					<span class="size-2.5 rounded-full bg-ink-faint/60"></span>
-					<span class="size-2.5 rounded-full bg-teal"></span>
-				</span>
 				<div class="flex items-center gap-2">
 					<Layers size={18} class="text-teal" />
 					<h1 class="text-base md:text-xl font-semibold tracking-tight text-ink leading-none">
@@ -95,9 +88,9 @@
 				</div>
 			</div>
 		</div>
-	</header>
-
-	<main class="h-full bg-canvas">
+		<h2 class="text-sm md:text-base text-ink-soft max-w-7xl mx-auto px-4 pb-6 font-normal leading-relaxed tracking-normal">
+			{t('metaDescription')}
+		</h2>
 		{@render children()}
 	</main>
 

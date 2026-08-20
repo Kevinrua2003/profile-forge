@@ -143,7 +143,7 @@ export const buildPortfolioBody = (data: ResumeData, locale: Locale = 'en'): str
 	${educationSection(data, strings)}
 	${awardsSection(data, strings)}
 	<footer class="border-t border-neutral-200 bg-white py-10">
-		<p class="text-center font-mono text-xs tracking-wide text-neutral-400">${esc(strings.footer)} &copy; ${new Date().getFullYear()} ${esc(data.personalInfo.fullName)}</p>
+		<p class="text-center font-mono text-xs tracking-wide text-neutral-400"> &copy; ${new Date().getFullYear()} ${esc(data.personalInfo.fullName)}</p>
 	</footer>`;
 };
 

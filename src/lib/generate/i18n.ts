@@ -10,7 +10,6 @@ export interface ArtifactStrings {
 	defaultRole: string;
 	portfolio: string;
 	headerHi: string;
-	footer: string;
 	gpa: string;
 	coursework: string;
 	about: {
@@ -32,7 +31,6 @@ const en: ArtifactStrings = {
 	defaultRole: 'Software Developer',
 	portfolio: 'Portfolio',
 	headerHi: "Hi, I'm {name} 👋",
-	footer: 'Built with ProfileForge',
 	gpa: 'GPA: ',
 	coursework: 'Relevant coursework: ',
 	about: {
@@ -54,7 +52,6 @@ const es: ArtifactStrings = {
 	defaultRole: 'Desarrollador de software',
 	portfolio: 'Portafolio',
 	headerHi: 'Hola, soy {name} 👋',
-	footer: 'Creado con ProfileForge',
 	gpa: 'GPA: ',
 	coursework: 'Cursos relevantes: ',
 	about: {
