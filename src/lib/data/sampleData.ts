@@ -123,12 +123,7 @@ export const sampleResumeData: ResumeData = {
 		{
 			id: '1',
 			category: 'Technical',
-			items: 'Python, R, SQL, Excel (VBA), React, Next.js, Node.js, MongoDB',
-		},
-		{
-			id: '2',
-			category: 'Languages',
-			items: 'English (Native), Mandarin Chinese (Fluent), Spanish (Conversational)',
+			items: 'Python, R, React, Next.js, Node.js, MongoDB',
 		},
 	],
 	awards: [

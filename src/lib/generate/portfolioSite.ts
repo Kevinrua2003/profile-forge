@@ -1,5 +1,6 @@
 import type { ResumeData } from '$lib/types/resume';
 import { buildAboutSummary } from './about';
+import { skillBadge } from './skillIcons';
 
 const escHtml = (s: string): string =>
 	s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -47,13 +48,11 @@ section:nth-of-type(even) { background: var(--paper); border-top: 1px solid var(
 h2 { font-size: 1.5rem; margin-bottom: 1.5rem; color: var(--navy); letter-spacing: -0.01em; }
 .about { max-width: 46rem; color: var(--ink-soft); }
 .skills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.skill-chip { background: var(--paper); border: 1px solid var(--line); padding: 0.4rem 0.9rem; border-radius: 999px; font-size: 0.85rem; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 1.25rem; }
 .card { background: var(--paper); border: 1px solid var(--line); border-radius: 0.75rem; padding: 1.5rem; display: flex; flex-direction: column; gap: 0.75rem; box-shadow: 0 1px 2px rgba(26,35,50,0.05); }
 .card h3 { font-size: 1.1rem; }
 .card .meta { color: var(--ink-soft); font-size: 0.9rem; }
 .card .tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
-.tag { background: #e8eef6; color: var(--navy); padding: 0.15rem 0.6rem; border-radius: 999px; font-size: 0.75rem; }
 .entry { margin-bottom: 1.5rem; }
 .entry h3 { font-size: 1.1rem; }
 .entry .meta { color: var(--ink-soft); font-size: 0.9rem; margin-top: 0.15rem; }
@@ -81,7 +80,7 @@ const projectsSection = (data: ResumeData): string => {
 			(prj) => `
 			<div class="card">
 				<h3>${escHtml(prj.name)}${prj.link ? ` <a href="${escHtml(prj.link)}" target="_blank" rel="noopener">↗</a>` : ''}</h3>
-				${prj.tech ? `<div class="tags">${prj.tech.split(',').map((t) => `<span class="tag">${escHtml(t.trim())}</span>`).join('')}</div>` : ''}
+				${prj.tech ? `<div class="tags">${prj.tech.split(',').map((t) => skillBadge(t)).join('')}</div>` : ''}
 				${prj.description ? `<p class="meta">${escHtml(prj.description)}</p>` : ''}
 			</div>`,
 		)
@@ -123,7 +122,7 @@ const skillsSection = (data: ResumeData): string => {
 		.flatMap((s) => s.items.split(','))
 		.map((s) => s.trim())
 		.filter(Boolean)
-		.map((s) => `<span class="skill-chip">${escHtml(s)}</span>`)
+		.map(skillBadge)
 		.join('');
 	return `<section class="container"><h2>Skills</h2><div class="skills">${chips}</div></section>`;
 };

@@ -141,7 +141,7 @@ html.light {
 	}
 
 	.form-input {
-		@apply w-full text-base bg-input border border-line text-ink rounded-lg px-3.5 py-2.5 transition-colors;
+		@apply w-full text-base bg-input border border-line text-black rounded-lg px-3.5 py-2.5 transition-colors;
 		@apply placeholder:text-ink-faint/70;
 		@apply focus:ring-2 focus:ring-ring/60 focus:border-teal/50;
 		@apply focus:outline-hidden;
