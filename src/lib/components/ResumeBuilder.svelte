@@ -5,7 +5,7 @@
 	import { buildReadmeMarkdown } from '$lib/generate/readmeMarkdown';
 	import { downloadPortfolioZip } from '$lib/generate/portfolioProject';
 	import { saveBlob } from '$lib/export/download';
-	import { t } from '$lib/i18n/locale.svelte';
+	import { t, localeState } from '$lib/i18n/locale.svelte';
 	import { Plus, Minus } from 'lucide-svelte';
 	import TabsIndicator from './TabsIndicator.svelte';
 	import ResumePreview from './resume/ResumePreview.svelte';
@@ -98,14 +98,14 @@
 
 	function handleExportReadme() {
 		isExporting.readme = true;
-		const markdown = buildReadmeMarkdown(resumeState.resumeData);
+		const markdown = buildReadmeMarkdown(resumeState.resumeData, localeState.locale);
 		saveBlob(new Blob([markdown], { type: 'text/markdown;charset=utf-8' }), `${formattedName}_README.md`);
 		isExporting.readme = false;
 	}
 
 	function handleExportPortfolio() {
 		isExporting.portfolio = true;
-		downloadPortfolioZip(resumeState.resumeData, `${formattedName}_portfolio.zip`)
+		downloadPortfolioZip(resumeState.resumeData, `${formattedName}_portfolio.zip`, localeState.locale)
 			.catch((error) => {
 				console.error('Error exporting portfolio:', error);
 			})

@@ -54,6 +54,7 @@
 		"html2canvas-pro": "^2.3.8",
 		"jspdf": "^4.2.1",
 		"jszip": "^3.10.1",
-		"lucide-svelte": "^1.0.1"
+		"lucide-svelte": "^1.0.1",
+		"simple-icons": "^16.28.0"
 	}
 }

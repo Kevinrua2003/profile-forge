@@ -1,9 +1,9 @@
 import type { ResumeData } from '$lib/types/resume';
+import type { Locale } from '$lib/i18n/messages';
 import { buildAboutSummary } from './about';
-import { skillBadge } from './skillIcons';
-
-const escHtml = (s: string): string =>
-	s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+import { artifactStrings } from './i18n';
+import { esc } from './encode';
+import { groupSkills, skillBadge } from './skillIcons';
 
 const contactLinks = (data: ResumeData): string => {
 	const { email, linkedin, github, portfolio, phone } = data.personalInfo;
@@ -16,7 +16,7 @@ const contactLinks = (data: ResumeData): string => {
 	return items
 		.map(
 			(item) =>
-				`<a class="chip" href="${escHtml(item.href)}" target="_blank" rel="noopener">${escHtml(item.label)}</a>`,
+				`<a class="chip" href="${esc(item.href)}" target="_blank" rel="noopener">${esc(item.label)}</a>`,
 		)
 		.join('');
 };
@@ -47,7 +47,9 @@ section { padding: 3rem 1.5rem; }
 section:nth-of-type(even) { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 h2 { font-size: 1.5rem; margin-bottom: 1.5rem; color: var(--navy); letter-spacing: -0.01em; }
 .about { max-width: 46rem; color: var(--ink-soft); }
-.skills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.skill-row { display: flex; align-items: baseline; gap: 1rem; padding: 0.4rem 0; }
+.skill-cat { width: 12rem; flex-shrink: 0; font-weight: 700; color: var(--navy); }
+.skill-items { display: flex; flex-wrap: wrap; align-items: center; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 1.25rem; }
 .card { background: var(--paper); border: 1px solid var(--line); border-radius: 0.75rem; padding: 1.5rem; display: flex; flex-direction: column; gap: 0.75rem; box-shadow: 0 1px 2px rgba(26,35,50,0.05); }
 .card h3 { font-size: 1.1rem; }
@@ -60,102 +62,109 @@ h2 { font-size: 1.5rem; margin-bottom: 1.5rem; color: var(--navy); letter-spacin
 .footer { text-align: center; padding: 2rem 1rem; color: var(--ink-soft); font-size: 0.9rem; }
 `;
 
-const experienceSection = (data: ResumeData): string => {
+const dateRange = (start: string, end: string, current: boolean, present: string): string =>
+	[start, current ? present : end].filter(Boolean).join(' — ');
+
+const experienceSection = (data: ResumeData, strings: ReturnType<typeof artifactStrings>): string => {
 	const list = data.experience
 		.map(
 			(exp) => `
 			<div class="entry">
-				<h3>${escHtml(exp.position)} — ${escHtml(exp.company)}</h3>
-				<div class="meta">${escHtml([exp.location, [exp.startDate, exp.current ? 'Present' : exp.endDate].filter(Boolean).join(' — ')].filter(Boolean).join(' · '))}</div>
-				<ul>${exp.bullets.filter((b) => b.value.trim()).map((b) => `<li>${escHtml(b.value)}</li>`).join('')}</ul>
+				<h3>${esc(exp.position)} — ${esc(exp.company)}</h3>
+				<div class="meta">${esc([exp.location, dateRange(exp.startDate, exp.endDate, exp.current, strings.present)].filter(Boolean).join(' · '))}</div>
+				<ul>${exp.bullets.filter((b) => b.value.trim()).map((b) => `<li>${esc(b.value)}</li>`).join('')}</ul>
 			</div>`,
 		)
 		.join('');
-	return `<section class="container"><h2>Experience</h2>${list}</section>`;
+	return `<section class="container"><h2>${esc(strings.experience)}</h2>${list}</section>`;
 };
 
-const projectsSection = (data: ResumeData): string => {
+const projectsSection = (data: ResumeData, strings: ReturnType<typeof artifactStrings>): string => {
 	const cards = data.projects
 		.map(
 			(prj) => `
 			<div class="card">
-				<h3>${escHtml(prj.name)}${prj.link ? ` <a href="${escHtml(prj.link)}" target="_blank" rel="noopener">↗</a>` : ''}</h3>
-				${prj.tech ? `<div class="tags">${prj.tech.split(',').map((t) => skillBadge(t)).join('')}</div>` : ''}
-				${prj.description ? `<p class="meta">${escHtml(prj.description)}</p>` : ''}
+				<h3>${esc(prj.name)}${prj.link ? ` <a href="${esc(prj.link)}" target="_blank" rel="noopener">↗</a>` : ''}</h3>
+				${prj.tech ? `<div class="tags">${prj.tech.split(',').map((t) => skillBadge(t, 16, { inline: true })).join('')}</div>` : ''}
+				${prj.description ? `<p class="meta">${esc(prj.description)}</p>` : ''}
 			</div>`,
 		)
 		.join('');
-	return `<section class="container"><h2>Projects</h2><div class="grid">${cards}</div></section>`;
+	return `<section class="container"><h2>${esc(strings.projects)}</h2><div class="grid">${cards}</div></section>`;
 };
 
-const educationSection = (data: ResumeData): string => {
+const educationSection = (data: ResumeData, strings: ReturnType<typeof artifactStrings>): string => {
 	const list = data.education
 		.map(
 			(edu) => `
 			<div class="entry">
-				<h3>${escHtml(edu.degree)} — ${escHtml(edu.institution)}</h3>
-				<div class="meta">${escHtml([edu.location, [edu.startDate, edu.current ? 'Present' : edu.endDate].filter(Boolean).join(' — ')].filter(Boolean).join(' · '))}</div>
-				${edu.gpa ? `<div class="meta">GPA: ${escHtml(edu.gpa)}</div>` : ''}
-				${edu.honors ? `<div class="meta">${escHtml(edu.honors)}</div>` : ''}
+				<h3>${esc(edu.degree)} — ${esc(edu.institution)}</h3>
+				<div class="meta">${esc([edu.location, dateRange(edu.startDate, edu.endDate, edu.current, strings.present)].filter(Boolean).join(' · '))}</div>
+				${edu.gpa ? `<div class="meta">${esc(strings.gpa)}${esc(edu.gpa)}</div>` : ''}
+				${edu.honors ? `<div class="meta">${esc(edu.honors)}</div>` : ''}
 			</div>`,
 		)
 		.join('');
-	return `<section class="container"><h2>Education</h2>${list}</section>`;
+	return `<section class="container"><h2>${esc(strings.education)}</h2>${list}</section>`;
 };
 
-const awardsSection = (data: ResumeData): string => {
+const awardsSection = (data: ResumeData, strings: ReturnType<typeof artifactStrings>): string => {
 	const list = data.awards
 		.map(
 			(award) => `
 			<div class="entry">
-				<h3>${escHtml(award.title)}${award.date ? ` <span class="meta">(${escHtml(award.date)})</span>` : ''}</h3>
-				${award.issuer ? `<div class="meta">${escHtml(award.issuer)}</div>` : ''}
-				${award.description ? `<p class="meta">${escHtml(award.description)}</p>` : ''}
+				<h3>${esc(award.title)}${award.date ? ` <span class="meta">(${esc(award.date)})</span>` : ''}</h3>
+				${award.issuer ? `<div class="meta">${esc(award.issuer)}</div>` : ''}
+				${award.description ? `<p class="meta">${esc(award.description)}</p>` : ''}
 			</div>`,
 		)
 		.join('');
-	return `<section class="container"><h2>Awards</h2>${list}</section>`;
+	return `<section class="container"><h2>${esc(strings.awards)}</h2>${list}</section>`;
 };
 
-const skillsSection = (data: ResumeData): string => {
-	const chips = data.skills
-		.flatMap((s) => s.items.split(','))
-		.map((s) => s.trim())
-		.filter(Boolean)
-		.map(skillBadge)
+const skillsSection = (data: ResumeData, strings: ReturnType<typeof artifactStrings>): string => {
+	const rows = groupSkills(data.skills)
+		.map(
+			({ category, items }) => `
+			<div class="skill-row">
+				<span class="skill-cat">${esc(category)}</span>
+				<span class="skill-items">${items.map((s) => skillBadge(s, 22, { inline: true })).join('')}</span>
+			</div>`,
+		)
 		.join('');
-	return `<section class="container"><h2>Skills</h2><div class="skills">${chips}</div></section>`;
+	return `<section class="container"><h2>${esc(strings.skills)}</h2>${rows}</section>`;
 };
 
-export const buildPortfolioBody = (data: ResumeData): string => {
+export const buildPortfolioBody = (data: ResumeData, locale: Locale = 'en'): string => {
 	const { personalInfo } = data;
-	const tagline = data.experience[0]?.position.trim() || 'Software Developer';
+	const strings = artifactStrings(locale);
+	const tagline = data.experience[0]?.position.trim() || strings.defaultRole;
 	return `
 	<header class="hero">
-		<h1>${escHtml(personalInfo.fullName)}</h1>
-		<p class="tagline">${escHtml(tagline)}</p>
+		<h1>${esc(personalInfo.fullName)}</h1>
+		<p class="tagline">${esc(tagline)}</p>
 		<div class="links">${contactLinks(data)}</div>
 	</header>
-	<section class="container"><p class="about">${escHtml(buildAboutSummary(data))}</p></section>
-	${skillsSection(data)}
-	${projectsSection(data)}
-	${experienceSection(data)}
-	${educationSection(data)}
-	${awardsSection(data)}
-	<footer class="footer">Built with ProfileForge &copy; ${new Date().getFullYear()} ${escHtml(personalInfo.fullName)}</footer>`;
+	<section class="container"><p class="about">${esc(buildAboutSummary(data, locale))}</p></section>
+	${skillsSection(data, strings)}
+	${projectsSection(data, strings)}
+	${experienceSection(data, strings)}
+	${educationSection(data, strings)}
+	${awardsSection(data, strings)}
+	<footer class="footer">${esc(strings.footer)} &copy; ${new Date().getFullYear()} ${esc(personalInfo.fullName)}</footer>`;
 };
 
-export const buildPortfolioHtml = (data: ResumeData): string => {
+export const buildPortfolioHtml = (data: ResumeData, locale: Locale = 'en'): string => {
 	return `<!doctype html>
-<html lang="en">
+<html lang="${locale}">
 <head>
 	<meta charset="utf-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
-	<title>${escHtml(data.personalInfo.fullName)} — Portfolio</title>
+	<title>${esc(data.personalInfo.fullName)} — ${esc(artifactStrings(locale).portfolio)}</title>
 	<style>${buildPortfolioCss()}</style>
 </head>
 <body>
-${buildPortfolioBody(data)}
+${buildPortfolioBody(data, locale)}
 </body>
 </html>`;
 };

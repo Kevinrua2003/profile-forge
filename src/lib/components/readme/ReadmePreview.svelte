@@ -1,9 +1,11 @@
 <script lang="ts">
 	import { resumeState } from '$lib/state/resume.svelte';
 	import { buildReadmeMarkdown } from '$lib/generate/readmeMarkdown';
-	import { t } from '$lib/i18n/locale.svelte';
+	import { t, localeState } from '$lib/i18n/locale.svelte';
 
-	const markdown = $derived(buildReadmeMarkdown(resumeState.resumeData));
+	const markdown = $derived(
+		buildReadmeMarkdown(resumeState.resumeData, localeState.locale),
+	);
 	const hasContent = $derived(
 		resumeState.resumeData.personalInfo.fullName.trim() !== '' ||
 			resumeState.resumeData.projects.length > 0,

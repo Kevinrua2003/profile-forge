@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resumeState } from '$lib/state/resume.svelte';
 	import { buildPortfolioBody, buildPortfolioCss } from '$lib/generate/portfolioSite';
-	import { t } from '$lib/i18n/locale.svelte';
+	import { t, localeState } from '$lib/i18n/locale.svelte';
 
 	const hasContent = $derived(
 		resumeState.resumeData.personalInfo.fullName.trim() !== '',
@@ -13,7 +13,7 @@
 		{@html buildPortfolioCss()}
 	</style>
 	<div class="portfolio-preview" id="portfolio-preview">
-		{@html buildPortfolioBody(resumeState.resumeData)}
+		{@html buildPortfolioBody(resumeState.resumeData, localeState.locale)}
 	</div>
 {:else}
 	<div class="text-center text-foreground/60 py-20">

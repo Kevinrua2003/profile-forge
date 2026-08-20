@@ -1,11 +1,55 @@
 import JSZip from 'jszip';
 import type { ResumeData } from '$lib/types/resume';
+import type { Locale } from '$lib/i18n/messages';
 import { saveBlob } from '$lib/export/download';
+import { artifactStrings } from './i18n';
+import { esc } from './encode';
 import { buildPortfolioCss, buildPortfolioBody } from './portfolioSite';
+
+const RESUME_TYPES = `export interface ResumeData {
+	personalInfo: {
+		fullName: string;
+		email: string;
+		phone: string;
+		address: string;
+		linkedin?: string;
+		portfolio?: string;
+		github?: string;
+	};
+	education: {
+		id: string;
+		institution: string;
+		degree: string;
+		field: string;
+		location: string;
+		startDate: string;
+		endDate: string;
+		current: boolean;
+		gpa?: string;
+		honors?: string;
+		relevantCoursework?: string;
+		bullets: { id: string; value: string }[];
+	}[];
+	experience: {
+		id: string;
+		company: string;
+		position: string;
+		location: string;
+		startDate: string;
+		endDate: string;
+		current: boolean;
+		bullets: { id: string; value: string }[];
+	}[];
+	projects: { id: string; name: string; description: string; link: string; tech: string }[];
+	skills: { id: string; category: string; items: string }[];
+	awards: { id: string; title: string; issuer: string; date: string; description?: string }[];
+};
+`;
 
 export const downloadPortfolioZip = async (
 	data: ResumeData,
 	filename: string = 'portfolio.zip',
+	locale: Locale = 'en',
 ): Promise<void> => {
 	const zip = new JSZip();
 	const folder = zip.folder('portfolio')!;
@@ -47,22 +91,28 @@ export default defineConfig({
 `;
 
 	const indexHtml = `<!doctype html>
-<html lang="en">
+<html lang="${locale}">
 <head>
 	<meta charset="utf-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
-	<title>${esc(data.personalInfo.fullName)} — Portfolio</title>
-	<link rel="stylesheet" href="/src/style.css" />
+	<title>${esc(data.personalInfo.fullName)} — ${esc(artifactStrings(locale).portfolio)}</title>
 	<script type="module" src="/src/main.ts"></script>
 </head>
 <body>
-${buildPortfolioBody(data)}
+${buildPortfolioBody(data, locale)}
 </body>
 </html>
 `;
 
+	const dataTs = `import type { ResumeData } from './types';
+
+export const resumeData: ResumeData = ${JSON.stringify(data, null, 2)};
+`;
+
 	const mainTs = `import './style.css';
 `;
+
+	const typesTs = RESUME_TYPES;
 
 	const styleCss = buildPortfolioCss();
 
@@ -77,16 +127,30 @@ npm install
 npm run dev
 \`\`\`
 
+## Build
+
+\`\`\`sh
+npm run build
+\`\`\`
+
+The built site is emitted to \`dist/\` and works from any sub-path or \`file://\`
+thanks to \`base: './'\`.
+
 ## Customize
 
-The markup lives in \`index.html\`, the styling in \`src/style.css\`, and the
-entry point in \`src/main.ts\`. Edit any of them and the dev server hot-reloads.
+- Your data lives in \`src/data.ts\`, typed as \`ResumeData\` (see \`src/types.ts\`).
+  Edit it and re-run \`npm run build\` to re-render.
+- The markup is pre-rendered in \`index.html\`; edit it directly if you like.
+- Styling lives in \`src/style.css\`.
+- \`src/main.ts\` is the entry point for any custom JavaScript you want to add.
 `;
 
 	folder.file('package.json', JSON.stringify(packageJson, null, 2));
 	folder.file('tsconfig.json', JSON.stringify(tsconfig, null, 2));
 	folder.file('vite.config.ts', viteConfig);
 	folder.file('index.html', indexHtml);
+	folder.file('src/types.ts', typesTs);
+	folder.file('src/data.ts', dataTs);
 	folder.file('src/main.ts', mainTs);
 	folder.file('src/style.css', styleCss);
 	folder.file('README.md', readmeMd);
@@ -94,6 +158,3 @@ entry point in \`src/main.ts\`. Edit any of them and the dev server hot-reloads.
 	const blob = await zip.generateAsync({ type: 'blob' });
 	saveBlob(blob, filename);
 };
-
-const esc = (s: string): string =>
-	s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
